@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self';
+           script-src 'unsafe-inline';
+           style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+           font-src https://fonts.gstatic.com;
+           img-src 'self' data: blob:;
+           connect-src https://generativelanguage.googleapis.com https://api.fda.gov;
+           frame-src 'none';
+           object-src 'none';
+           base-uri 'self';
+           form-action 'none';"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+<title>CareLoop — AI Medical Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#04080f;--surf:#0c1420;
+  --glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+  --bdr:rgba(255,255,255,0.08);--bdr2:rgba(255,255,255,0.14);
+  --ink:#ddeeff;--mute:#4a6a8a;--faint:#2d4a62;
+  --g1:#00e896;--g2:#2d9cff;--g3:#b47dff;--g4:#ff3d6b;--g5:#f9d233;--g6:#ff7a2f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse at 10% 20%,rgba(0,232,150,.09) 0%,transparent 50%),
+             radial-gradient(ellipse at 90% 60%,rgba(45,156,255,.09) 0%,transparent 50%),
+             radial-gradient(ellipse at 50% 90%,rgba(180,125,255,.07) 0%,transparent 50%)}
+body::before{content:'';position:fixed;inset:0;opacity:.02;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:58px;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(4,8,15,.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--bdr)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;border:none;background:none;font-family:inherit;padding:4px 0}
+.logo-pill{height:28px;padding:0 12px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:100px;
+  display:flex;align-items:center;font-family:'Fraunces',serif;font-weight:900;font-size:12px;color:#000;letter-spacing:-.3px}
+.logo-tag{font-size:10px;font-weight:600;color:var(--mute);letter-spacing:1px;text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:4px}
+.nav-links{display:flex;gap:2px}
+.nav-btn{padding:6px 12px;border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--mute);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;
+  cursor:pointer;transition:all .14s;letter-spacing:.3px;text-transform:uppercase}
+.nav-btn:hover,.nav-btn.active{background:var(--glass2);color:var(--ink);border-color:var(--bdr)}
+.nav-key-btn{padding:6px 10px;border-radius:6px;border:1px solid var(--bdr);background:var(--glass);
+  color:var(--mute);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;
+  transition:all .14s;display:flex;align-items:center;gap:5px}
+.nav-key-btn:hover{border-color:var(--g2);color:var(--g2)}
+.nav-key-dot{width:6px;height:6px;border-radius:50%;background:var(--g4);flex-shrink:0}
+.nav-key-dot.ok{background:var(--g1)}
+
+/* ─── PAGES ─── */
+.page{display:none;padding-top:58px;min-height:100vh}
+.page.active{display:block}
+
+/* ─── HERO ─── */
+.hero{min-height:calc(100vh - 58px);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:60px 24px 40px;text-align:center}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 15px;border-radius:100px;
+  border:1px solid rgba(0,232,150,.25);background:rgba(0,232,150,.06);
+  font-size:10px;font-weight:700;color:var(--g1);margin-bottom:26px;letter-spacing:.8px;text-transform:uppercase;
+  animation:up .6s ease both}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--g1);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,232,150,.5)}60%{box-shadow:0 0 0 5px transparent}}
+h1{font-family:'Fraunces',serif;font-size:clamp(38px,6vw,78px);font-weight:900;
+  line-height:1;letter-spacing:-3px;margin-bottom:18px;animation:up .6s .07s ease both}
+.grad{background:linear-gradient(120deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:flow 7s ease infinite}
+@keyframes flow{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+.hero-sub{font-size:clamp(14px,2vw,17px);color:var(--mute);max-width:480px;margin:0 auto 30px;line-height:1.75;animation:up .6s .14s ease both}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:up .6s .2s ease both;margin-bottom:50px}
+.btn-g{padding:13px 26px;border-radius:100px;border:none;background:linear-gradient(135deg,var(--g1),#00b87a);
+  color:#000;font-family:'Fraunces',serif;font-size:15px;font-weight:900;cursor:pointer;transition:all .18s;
+  box-shadow:0 6px 26px rgba(0,232,150,.28)}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,232,150,.42)}
+.btn-o{padding:13px 26px;border-radius:100px;border:1px solid var(--bdr2);background:var(--glass);
+  color:var(--ink);font-family:'Fraunces',serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .18s}
+.btn-o:hover{border-color:var(--g2);background:rgba(45,156,255,.08);transform:translateY(-3px)}
+.hero-cards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:up .6s .3s ease both}
+.hcard{background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--bdr);
+  border-radius:14px;padding:14px 18px;min-width:160px;box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.hcard-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--mute);margin-bottom:4px}
+.hcard-val{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--ink)}
+.hcard-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:100px;font-size:9px;font-weight:700}
+.tok{background:rgba(0,232,150,.12);color:var(--g1);border:1px solid rgba(0,232,150,.25)}
+.twn{background:rgba(249,210,51,.12);color:var(--g5);border:1px solid rgba(249,210,51,.25)}
+.tbd{background:rgba(255,61,107,.12);color:var(--g4);border:1px solid rgba(255,61,107,.25)}
+.hcard:nth-child(1){animation:fa 4s ease-in-out infinite}
+.hcard:nth-child(2){animation:fb 4s 1.1s ease-in-out infinite}
+.hcard:nth-child(3){animation:fa 4s 2.2s ease-in-out infinite}
+@keyframes fa{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fb{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+
+/* ─── SECTIONS ─── */
+.section{max-width:1040px;margin:0 auto;padding:70px 24px}
+.eye{text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--g1);margin-bottom:10px}
+.sec-h{text-align:center;font-family:'Fraunces',serif;font-size:clamp(26px,3.5vw,44px);font-weight:900;
+  letter-spacing:-1.5px;line-height:1.1;margin-bottom:9px}
+.sec-s{text-align:center;font-size:13px;color:var(--mute);max-width:400px;margin:0 auto 44px;line-height:1.7}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:680px){.g3,.g2{grid-template-columns:1fr}.hero-cards{display:none}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wcard{background:var(--glass);border:1px solid var(--bdr);border-radius:14px;padding:22px;transition:all .2s}
+.wcard:hover{border-color:var(--bdr2);background:var(--glass2);transform:translateY(-4px)}
+.wcard-ico{font-size:22px;margin-bottom:10px}
+.wcard-title{font-family:'Fraunces',serif;font-weight:700;font-size:15px;margin-bottom:5px}
+.wcard-desc{font-size:12px;color:var(--mute);line-height:1.65}
+.mcard{background:var(--glass);border:1px solid var(--bdr);border-radius:18px;padding:28px;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.mcard:hover{border-color:var(--bdr2);transform:translateY(-5px);box-shadow:0 22px 60px rgba(0,0,0,.45)}
+.mtag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+.t-rx{background:rgba(0,232,150,.1);color:var(--g1);border:1px solid rgba(0,232,150,.2)}
+.t-lab{background:rgba(45,156,255,.1);color:var(--g2);border:1px solid rgba(45,156,255,.2)}
+.mtitle{font-family:'Fraunces',serif;font-size:26px;font-weight:900;letter-spacing:-1px;margin-bottom:7px}
+.mdesc{font-size:12px;color:var(--mute);line-height:1.7;margin-bottom:16px}
+.mfeats{display:flex;flex-direction:column;gap:5px;margin-bottom:20px}
+.mfeat{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.mfeat::before{content:'✓';color:var(--g1);font-weight:700;font-size:10px;flex-shrink:0}
+.mcta{padding:9px 18px;border-radius:100px;border:none;font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;transition:all .17s}
+.mcta-rx{background:linear-gradient(135deg,var(--g1),#00b87a);color:#000}
+.mcta-lab{background:linear-gradient(135deg,var(--g2),#1a57c8);color:#fff}
+.mbg{position:absolute;bottom:14px;right:14px;font-size:70px;opacity:.055;pointer-events:none;user-select:none}
+
+/* ─── PAGE HEADER ─── */
+.phdr{padding:22px 0 16px;border-bottom:1px solid var(--bdr)}
+.phdr-inner{max-width:1140px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:11px}
+.pbadge{padding:3px 11px;border-radius:100px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.pbadge-rx{background:rgba(0,232,150,.08);color:var(--g1);border:1px solid rgba(0,232,150,.2)}
+.pbadge-lab{background:rgba(45,156,255,.08);color:var(--g2);border:1px solid rgba(45,156,255,.2)}
+.ptitle{font-family:'Fraunces',serif;font-size:19px;font-weight:900;letter-spacing:-.4px}
+.psub{font-size:11px;color:var(--mute);margin-top:1px}
+
+/* ─── APP LAYOUT ─── */
+.alay{max-width:1140px;margin:0 auto;padding:20px 20px 70px;
+  display:grid;grid-template-columns:390px 1fr;gap:14px;align-items:start}
+@media(max-width:860px){.alay{grid-template-columns:1fr}}
+.panel{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--bdr);
+  border-radius:16px;overflow:hidden;box-shadow:0 14px 50px rgba(0,0,0,.35)}
+.phd{padding:12px 17px;border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between}
+.phd-title{display:flex;align-items:center;gap:7px;font-family:'Fraunces',serif;font-size:13px;font-weight:700}
+.phd-ico{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.pbody{padding:15px}
+.out-panel{position:sticky;top:76px}
+
+/* ─── UPLOAD ZONE ─── */
+.zone{border:2px dashed var(--bdr);border-radius:10px;padding:24px 14px;text-align:center;
+  cursor:pointer;transition:all .18s;background:rgba(0,0,0,.15);margin-bottom:11px;user-select:none}
+.zone:hover,.zone.hov{border-color:var(--g1);background:rgba(0,232,150,.05)}
+.zone.has{border-color:var(--g1);border-style:solid;background:rgba(0,232,150,.05)}
+.zone:focus-visible{outline:2px solid var(--g1);outline-offset:2px}
+.zone-ico{font-size:24px;margin-bottom:6px;display:block;pointer-events:none}
+.zone-title{font-weight:700;font-size:12px;margin-bottom:2px;pointer-events:none}
+.zone-sub{font-size:10px;color:var(--mute);line-height:1.5;pointer-events:none}
+.zone-fn{margin-top:6px;font-size:10px;font-weight:700;color:var(--g1);display:none;
+  align-items:center;justify-content:center;gap:4px;pointer-events:none}
+.pvwrap{position:relative;margin-bottom:11px;display:none;border-radius:8px;overflow:hidden;border:1px solid var(--bdr)}
+.pvwrap img{width:100%;max-height:140px;object-fit:cover;display:block}
+.pvbadge{position:absolute;top:5px;right:5px;background:rgba(4,8,15,.92);backdrop-filter:blur(8px);
+  border:1px solid rgba(0,232,150,.3);border-radius:100px;padding:2px 7px;font-size:9px;font-weight:700;color:var(--g1)}
+.pvrm{position:absolute;top:5px;left:5px;background:rgba(4,8,15,.92);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,61,107,.3);border-radius:100px;padding:2px 7px;font-size:9px;
+  font-weight:700;color:var(--g4);cursor:pointer;font-family:inherit}
+
+/* ─── FORM ─── */
+.or-sep{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:9px;font-weight:700;
+  margin:9px 0;text-transform:uppercase;letter-spacing:.8px}
+.or-sep::before,.or-sep::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.flbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin-bottom:4px}
+textarea{width:100%;min-height:82px;border:1px solid var(--bdr);border-radius:8px;
+  padding:9px 11px;font-family:'DM Sans',sans-serif;font-size:12px;
+  color:var(--ink);background:rgba(0,0,0,.22);resize:vertical;outline:none;line-height:1.6;transition:border-color .14s}
+textarea:focus{border-color:var(--g2);box-shadow:0 0 0 2px rgba(45,156,255,.08)}
+textarea::placeholder{color:var(--faint)}
+select{width:100%;padding:0;border:none;font-family:'DM Sans',sans-serif;font-size:12px;
+  background:transparent;color:var(--ink);outline:none;cursor:pointer;font-weight:600}
+.lang-row{display:flex;align-items:center;gap:7px;margin-top:9px;
+  background:rgba(0,0,0,.15);border:1px solid var(--bdr);border-radius:8px;padding:8px 10px}
+.lang-row label{font-size:9px;color:var(--mute);font-weight:700;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px}
+.lang-right{display:flex;flex-direction:column;gap:1px;flex:1}
+.lang-hint{font-size:9px;color:var(--g1);font-weight:600}
+
+/* ─── BUTTONS ─── */
+.ghost{width:100%;padding:8px;border-radius:7px;border:1px solid var(--bdr);background:var(--glass);
+  color:var(--mute);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;
+  transition:all .14s;margin-bottom:9px}
+.ghost:hover{border-color:var(--g1);color:var(--g1)}
+.gobtn{width:100%;margin-top:11px;padding:0;border-radius:10px;border:none;
+  background:linear-gradient(135deg,var(--g1),#00b87a);cursor:pointer;
+  transition:all .18s;overflow:hidden;box-shadow:0 5px 18px rgba(0,232,150,.22)}
+.gobtn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,232,150,.4)}
+.gobtn:disabled{opacity:.38;cursor:not-allowed;transform:none !important;box-shadow:none !important}
+.gobtn-lab{background:linear-gradient(135deg,var(--g2),#1a57c8);box-shadow:0 5px 18px rgba(45,156,255,.22)}
+.gobtn-lab:hover:not(:disabled){box-shadow:0 10px 32px rgba(45,156,255,.4)}
+.go-inner{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 15px}
+.go-ico{font-size:16px;line-height:1}
+.go-text{display:flex;flex-direction:column;align-items:flex-start}
+.go-main{font-family:'Fraunces',serif;font-size:14px;font-weight:900;color:#000;line-height:1.1}
+.gobtn-lab .go-main{color:#fff}
+.go-sub{font-size:8px;font-weight:700;color:rgba(0,0,0,.45);letter-spacing:.4px;text-transform:uppercase}
+.gobtn-lab .go-sub{color:rgba(255,255,255,.5)}
+
+/* ─── PROGRESS ─── */
+.aifeed{display:none;margin-top:11px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;padding:11px 13px}
+.aifeed.on{display:block}
+.aipbar{height:2px;background:var(--bdr);border-radius:100px;overflow:hidden;margin-bottom:9px}
+.aifill{height:100%;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));width:0%;
+  border-radius:100px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.steps{display:flex;flex-direction:column;gap:4px}
+.step{font-size:10px;color:var(--faint);display:flex;align-items:center;gap:6px;padding:2px 0;transition:all .18s}
+.step.active{color:var(--g1);font-weight:700}
+.step.done{color:var(--mute)}
+.sdot{width:4px;height:4px;border-radius:50%;background:var(--faint);flex-shrink:0;transition:all .18s}
+.step.active .sdot{background:var(--g1);animation:blink 1s infinite}
+.step.done .sdot{background:var(--g1)}
+
+/* ─── OUTPUT ─── */
+.out-empty{padding:46px 16px;text-align:center}
+.oe-ico{font-size:40px;opacity:.1;margin-bottom:9px;display:block}
+.oe-title{font-family:'Fraunces',serif;font-weight:700;font-size:16px;margin-bottom:5px}
+.oe-sub{font-size:11px;color:var(--mute);line-height:1.6}
+.rhd{padding:11px 17px;border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rhl{display:flex;align-items:center;gap:7px}
+.rtitle{font-family:'Fraunces',serif;font-size:14px;font-weight:900}
+.chip{padding:2px 8px;border-radius:100px;font-size:9px;font-weight:700;
+  background:rgba(0,232,150,.08);color:var(--g1);border:1px solid rgba(0,232,150,.18)}
+.actrow{display:flex;gap:4px;flex-wrap:wrap}
+.abtn{padding:4px 9px;border-radius:5px;border:1px solid var(--bdr);background:transparent;
+  color:var(--mute);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;cursor:pointer;transition:all .12s}
+.abtn:hover{border-color:var(--g2);color:var(--g2)}
+.rbody{padding:12px 17px;max-height:720px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--bdr) transparent}
+.rbody::-webkit-scrollbar{width:2px}
+.rbody::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
+
+/* ─── RESULT COMPONENTS ─── */
+.slbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--faint);
+  margin:14px 0 7px;display:flex;align-items:center;gap:6px}
+.slbl:first-child{margin-top:0}
+.slbl::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.risk{border-radius:10px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.risk-low{background:rgba(0,232,150,.07);border:1px solid rgba(0,232,150,.17)}
+.risk-mod{background:rgba(249,210,51,.07);border:1px solid rgba(249,210,51,.17)}
+.risk-hi {background:rgba(255,61,107,.07);border:1px solid rgba(255,61,107,.22);animation:glow 1.8s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 6px rgba(255,61,107,.08)}to{box-shadow:0 0 22px rgba(255,61,107,.32)}}
+.risk-ico{font-size:22px;flex-shrink:0}
+.risk-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.risk-low .risk-lbl{color:var(--g1)}.risk-mod .risk-lbl{color:var(--g5)}.risk-hi .risk-lbl{color:var(--g4)}
+.risk-desc{font-size:11px;color:var(--mute);line-height:1.5}
+.mcard2{background:rgba(0,0,0,.22);border:1px solid var(--bdr);border-radius:9px;
+  padding:11px;margin-bottom:7px;transition:border-color .15s;animation:up .28s ease both}
+.mcard2:hover{border-color:var(--bdr2)}
+.mhd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:7px;gap:6px}
+.mnw{flex:1;min-width:0}
+.mname{font-family:'Fraunces',serif;font-weight:700;font-size:13px}
+.mgen{font-size:9px;color:var(--mute);font-style:italic;margin-top:1px}
+.mform{font-size:8px;font-weight:700;color:var(--g2);background:rgba(45,156,255,.08);
+  border:1px solid rgba(45,156,255,.16);padding:1px 6px;border-radius:3px;margin-top:2px;display:inline-block}
+.mnum{width:19px;height:19px;border-radius:50%;background:rgba(0,232,150,.08);color:var(--g1);
+  font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;border:1px solid rgba(0,232,150,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}
+.chip2{padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;white-space:nowrap}
+.cd{background:rgba(45,156,255,.08);color:var(--g2);border:1px solid rgba(45,156,255,.15)}
+.cf{background:rgba(180,125,255,.08);color:var(--g3);border:1px solid rgba(180,125,255,.15)}
+.ct{background:rgba(249,210,51,.08);color:var(--g5);border:1px solid rgba(249,210,51,.15)}
+.co{background:rgba(255,122,47,.08);color:var(--g6);border:1px solid rgba(255,122,47,.15)}
+.cr{background:rgba(255,61,107,.08);color:var(--g4);border:1px solid rgba(255,61,107,.15)}
+.cg{background:rgba(0,232,150,.08);color:var(--g1);border:1px solid rgba(0,232,150,.15)}
+.schrow{display:flex;gap:3px;margin-bottom:7px}
+.sb{flex:1;border-radius:5px;padding:5px 2px;text-align:center;font-size:7px;font-weight:700;border:1px solid var(--bdr)}
+.sb.on{background:rgba(0,232,150,.08);color:var(--g1);border-color:rgba(0,232,150,.18)}
+.sb.off{background:rgba(0,0,0,.16);color:var(--faint)}
+.sb-ico{font-size:10px;display:block;margin-bottom:1px}
+.minstr{font-size:11px;color:var(--mute);background:rgba(0,0,0,.25);border-radius:5px;
+  padding:6px 8px;line-height:1.6;border-left:2px solid var(--g1)}
+.mnote{font-size:10px;color:var(--g6);background:rgba(255,122,47,.05);border-radius:5px;
+  padding:4px 7px;border-left:2px solid var(--g6);margin-top:4px;line-height:1.5}
+.mfda{font-size:10px;color:var(--g2);background:rgba(45,156,255,.04);border-radius:5px;
+  padding:4px 7px;margin-top:4px;border:1px solid rgba(45,156,255,.1);line-height:1.5}
+.ic{border-radius:8px;padding:7px 10px;margin-bottom:4px;display:flex;gap:6px;
+  align-items:flex-start;font-size:11px;line-height:1.6;animation:up .25s ease both}
+.ic-bl{background:rgba(45,156,255,.05);border:1px solid rgba(45,156,255,.13)}
+.ic-or{background:rgba(255,122,47,.05);border:1px solid rgba(255,122,47,.13)}
+.ic-re{background:rgba(255,61,107,.05);border:1px solid rgba(255,61,107,.14)}
+.ic-ye{background:rgba(249,210,51,.05);border:1px solid rgba(249,210,51,.13)}
+.ic-gr{background:rgba(0,232,150,.05);border:1px solid rgba(0,232,150,.13)}
+.ic-ico{font-size:11px;flex-shrink:0;margin-top:1px}
+.disc{margin-top:9px;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.22);
+  border:1px solid var(--bdr);font-size:9px;color:var(--mute);text-align:center;line-height:1.7}
+.rawtgl{padding:4px 9px;border-radius:5px;border:1px solid var(--bdr);background:transparent;
+  color:var(--mute);font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;
+  cursor:pointer;transition:all .12s;margin-top:7px;width:100%;text-align:left}
+.rawtgl:hover{border-color:var(--bdr2);color:var(--mute)}
+.rawbox{display:none;margin-top:4px;background:rgba(0,0,0,.4);border:1px solid var(--bdr);
+  border-radius:8px;padding:8px;font-size:9px;color:var(--mute);white-space:pre-wrap;
+  font-family:'JetBrains Mono',monospace;line-height:1.65;max-height:150px;overflow-y:auto}
+.errcard{background:rgba(255,61,107,.06);border:1px solid rgba(255,61,107,.2);
+  border-radius:10px;padding:16px;margin:9px 0;text-align:center}
+.errtitle{font-family:'Fraunces',serif;font-weight:700;font-size:14px;color:var(--g4);margin-bottom:5px}
+.errmsg{font-size:11px;color:var(--mute);line-height:1.6;margin-bottom:9px}
+.errretry{padding:6px 14px;border-radius:7px;border:1px solid rgba(255,61,107,.35);
+  background:transparent;color:var(--g4);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer}
+
+/* ─── LAB ─── */
+.lcard{background:rgba(0,0,0,.2);border:1px solid var(--bdr);border-radius:10px;padding:12px;margin-bottom:7px;animation:up .28s ease both}
+.ltest{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.lval-row{display:flex;align-items:baseline;gap:5px;margin-bottom:4px}
+.lval{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
+.lunit{font-size:10px;color:var(--mute)}
+.lrange{font-size:10px;color:var(--mute);margin-bottom:5px}
+.lbar{height:3px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;margin-bottom:7px}
+.lbar-fill{height:100%;border-radius:100px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.lmeaning{font-size:11px;color:var(--mute);line-height:1.55;padding:5px 8px;background:rgba(0,0,0,.16);border-radius:4px}
+.stag{padding:2px 7px;border-radius:100px;font-size:8px;font-weight:700}
+.st-n{background:rgba(0,232,150,.08);color:var(--g1);border:1px solid rgba(0,232,150,.18)}
+.st-h{background:rgba(255,61,107,.08);color:var(--g4);border:1px solid rgba(255,61,107,.18)}
+.st-l{background:rgba(249,210,51,.08);color:var(--g5);border:1px solid rgba(249,210,51,.18)}
+.st-c{background:rgba(255,61,107,.12);color:var(--g4);border:2px solid rgba(255,61,107,.3)}
+.overall{border-radius:12px;padding:14px;margin-bottom:10px}
+.ov-low{background:rgba(0,232,150,.06);border:1px solid rgba(0,232,150,.16)}
+.ov-mod{background:rgba(249,210,51,.06);border:1px solid rgba(249,210,51,.16)}
+.ov-hi {background:rgba(255,61,107,.06);border:1px solid rgba(255,61,107,.2)}
+.dpanel{background:rgba(45,156,255,.04);border:1px solid rgba(45,156,255,.13);border-radius:10px;padding:12px;margin-top:7px}
+.dpanel-title{font-size:11px;font-weight:700;color:var(--g2);margin-bottom:7px}
+.dq{font-size:11px;color:var(--mute);line-height:1.55;padding:4px 0;border-bottom:1px solid var(--bdr);display:flex;align-items:flex-start;gap:5px}
+.dq:last-child{border-bottom:none}
+
+/* ─── TOAST ─── */
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(65px);
+  background:var(--surf);border:1px solid var(--bdr);color:var(--ink);
+  padding:8px 16px;border-radius:100px;font-size:11px;font-weight:700;
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1);z-index:9999;white-space:nowrap;
+  box-shadow:0 5px 28px rgba(0,0,0,.6);backdrop-filter:blur(12px);pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ─── KEY MODAL ─── */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(4,8,15,.88);
+  backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--surf);border:1px solid var(--bdr2);border-radius:20px;
+  padding:28px;max-width:430px;width:100%;box-shadow:0 28px 80px rgba(0,0,0,.7)}
+.modal-icon{font-size:28px;margin-bottom:12px}
+.modal-title{font-family:'Fraunces',serif;font-size:21px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
+.modal-desc{font-size:12px;color:var(--mute);line-height:1.75;margin-bottom:18px}
+.modal-desc a{color:var(--g2);text-decoration:none;font-weight:700}
+.modal-desc a:hover{text-decoration:underline}
+.key-input-wrap{position:relative;margin-bottom:8px}
+.key-input{width:100%;padding:11px 40px 11px 13px;border:1px solid var(--bdr);border-radius:9px;
+  background:rgba(0,0,0,.3);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px;
+  outline:none;transition:border-color .14s;letter-spacing:.5px}
+.key-input:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(45,156,255,.1)}
+.key-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:var(--mute);font-size:13px;padding:2px 4px;
+  font-family:inherit}
+.key-toggle:hover{color:var(--ink)}
+.key-error{font-size:11px;color:var(--g4);margin-bottom:12px;padding:7px 11px;
+  background:rgba(255,61,107,.07);border:1px solid rgba(255,61,107,.22);border-radius:7px}
+.key-security{font-size:10px;color:var(--mute);margin-bottom:16px;display:flex;align-items:flex-start;gap:6px;
+  padding:8px 11px;background:rgba(0,232,150,.04);border:1px solid rgba(0,232,150,.12);border-radius:7px;line-height:1.55}
+.modal-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-link{font-size:11px;color:var(--g2);text-decoration:none;font-weight:700}
+.modal-link:hover{text-decoration:underline}
+.modal-save-btn{padding:10px 24px;border-radius:100px;border:none;
+  background:linear-gradient(135deg,var(--g1),#00b87a);color:#000;
+  font-family:'Fraunces',serif;font-size:14px;font-weight:900;cursor:pointer;transition:all .18s}
+.modal-save-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,232,150,.4)}
+.modal-save-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ─── UTILS ─── */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.15);
+  border-top-color:rgba(0,0,0,.7);border-radius:50%;animation:rot .55s linear infinite}
+.spin-lab{border-top-color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.15)}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:580px){.hero-cards{display:none}}
+@media print{nav,.gobtn,.aifeed,.actrow,.disc,.rawtgl,.rawbox,.modal-overlay{display:none !important}
+  .alay{grid-template-columns:1fr}.out-panel{position:static}.rbody{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <nav id="navbar"></nav>
+  <main>
+    <section id="page-home" class="page"></section>
+    <section id="page-rx"   class="page"></section>
+    <section id="page-lab"  class="page"></section>
+  </main>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- API KEY MODAL -->
+  <div id="key-modal" class="modal-overlay" style="display:none"
+       role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <div class="modal-box">
+      <div class="modal-icon">🔑</div>
+      <div class="modal-title" id="key-modal-title">Gemini API Key Required</div>
+      <p class="modal-desc">
+        Enter your Google Gemini API key to use CareLoop.
+        Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a>.
+      </p>
+      <div class="key-input-wrap">
+        <input type="password" id="key-input" class="key-input"
+               placeholder="AIza…" autocomplete="off" spellcheck="false"
+               aria-label="Gemini API key" maxlength="200"/>
+        <button type="button" class="key-toggle" id="key-toggle" aria-label="Toggle key visibility">👁</button>
+      </div>
+      <div id="key-error" class="key-error" style="display:none" role="alert"></div>
+      <div class="key-security">🔒 Your key is stored only in this browser session (sessionStorage). It is never logged, transmitted to any server other than Google, or stored on disk. It clears when you close the tab.</div>
+      <div class="modal-actions">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="modal-link">Get a free key ↗</a>
+        <button type="button" class="modal-save-btn" id="key-save">Save &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+"use strict";
+
+/* ══════════════════════════════════════════════════════
+   SECURITY — HTML ESCAPE (ALL dynamic output goes through this)
+══════════════════════════════════════════════════════ */
+function esc(s) {
+  if (s == null) return "";
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
+/* ══════════════════════════════════════════════════════
+   TOAST — defined first so all error handlers can use it
+══════════════════════════════════════════════════════ */
+var _toastTimer = null;
+function showToast(msg, dur) {
+  var el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = String(msg || "").slice(0, 120);
+  el.classList.add("show");
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function() { el.classList.remove("show"); }, dur || 3200);
+}
+
+/* ══════════════════════════════════════════════════════
+   GLOBAL ERROR HANDLERS
+══════════════════════════════════════════════════════ */
+window.onerror = function(msg, src, line, col, err) {
+  var m = (err && typeof err.message === "string") ? err.message : String(msg || "Unknown error");
+  console.error("[CareLoop]", m, src, line);
+  showToast("Error: " + m.slice(0, 80));
+};
+window.addEventListener("unhandledrejection", function(ev) {
+  var reason = ev && ev.reason;
+  var m = reason
+    ? (typeof reason.message === "string" ? reason.message : String(reason))
+    : "Unknown async error";
+  console.error("[CareLoop] Unhandled rejection:", m);
+  showToast("Failed: " + m.slice(0, 80));
+});
+
+/* ══════════════════════════════════════════════════════
+   API KEY MANAGEMENT — sessionStorage only, never hardcoded
+══════════════════════════════════════════════════════ */
+var ApiKey = (function() {
+  var STORE = "cl_ak_v1";
+
+  function get() {
+    try { return sessionStorage.getItem(STORE) || ""; } catch(_) { return ""; }
+  }
+  function set(k) {
+    if (typeof k === "string" && k.trim().length > 0) {
+      try { sessionStorage.setItem(STORE, k.trim()); } catch(_) {}
+    }
+  }
+  function clear() {
+    try { sessionStorage.removeItem(STORE); } catch(_) {}
+  }
+  function has() { return get().length > 0; }
+  function buildUrl(model) {
+    var k = get();
+    if (!k) throw new Error("No API key configured. Click the 🔑 key icon in the top bar.");
+    return "https://generativelanguage.googleapis.com/v1beta/models/"
+      + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(k);
+  }
+  return { get: get, set: set, clear: clear, has: has, buildUrl: buildUrl };
+}());
+
+/* ══════════════════════════════════════════════════════
+   KEY MODAL
+══════════════════════════════════════════════════════ */
+var _keyModalCallback = null;
+
+function showKeyModal(onSaved) {
+  _keyModalCallback = onSaved || null;
+  var modal = document.getElementById("key-modal");
+  var input = document.getElementById("key-input");
+  var errEl = document.getElementById("key-error");
+  if (!modal) return;
+  if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+  if (input) { input.value = ""; input.type = "password"; }
+  modal.style.display = "flex";
+  setTimeout(function() { if (input) input.focus(); }, 80);
+}
+
+function hideKeyModal() {
+  var modal = document.getElementById("key-modal");
+  if (modal) modal.style.display = "none";
+  _keyModalCallback = null;
+}
+
+function initKeyModal() {
+  var input  = document.getElementById("key-input");
+  var errEl  = document.getElementById("key-error");
+  var saveBtn = document.getElementById("key-save");
+  var toggle = document.getElementById("key-toggle");
+  var modal  = document.getElementById("key-modal");
+
+  if (!input || !saveBtn) return;
+
+  if (toggle) {
+    toggle.onclick = function() {
+      input.type = input.type === "password" ? "text" : "password";
+    };
+  }
+
+  function doSave() {
+    var val = input.value.trim();
+    if (!val) {
+      if (errEl) { errEl.textContent = "Please enter your Gemini API key."; errEl.style.display = "block"; }
+      return;
+    }
+    if (val.length < 20) {
+      if (errEl) { errEl.textContent = "Key appears too short. Please paste the full key."; errEl.style.display = "block"; }
+      return;
+    }
+    if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+    ApiKey.set(val);
+    input.value = "";
+    updateKeyDot();
+    hideKeyModal();
+    if (typeof _keyModalCallback === "function") {
+      var cb = _keyModalCallback;
+      _keyModalCallback = null;
+      cb();
+    }
+  }
+
+  saveBtn.onclick = doSave;
+  input.onkeydown = function(e) { if (e.key === "Enter") doSave(); };
+
+  if (modal) {
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        if (ApiKey.has()) hideKeyModal();
+      }
+    };
+  }
+}
+
+function updateKeyDot() {
+  var dot = document.getElementById("key-dot");
+  if (!dot) return;
+  if (ApiKey.has()) {
+    dot.classList.add("ok");
+    dot.title = "API key set (click to change)";
+  } else {
+    dot.classList.remove("ok");
+    dot.title = "No API key — click to set";
+  }
+}
+
+function requireKey(fn) {
+  if (ApiKey.has()) { fn(); return; }
+  showKeyModal(fn);
+}
+
+/* ══════════════════════════════════════════════════════
+   STATE — single immutable-style store
+══════════════════════════════════════════════════════ */
+var _state = {
+  rx:  { b64: "", mime: "", running: false, result: null },
+  lab: { b64: "", mime: "", running: false, result: null },
+  page: "home"
+};
+function stGet(path) {
+  var keys = path.split(".");
+  var obj = _state;
+  for (var i = 0; i < keys.length; i++) {
+    if (obj == null || !Object.prototype.hasOwnProperty.call(obj, keys[i])) return undefined;
+    obj = obj[keys[i]];
+  }
+  return obj;
+}
+function stSet(path, val) {
+  var keys = path.split(".");
+  var obj = _state;
+  for (var i = 0; i < keys.length - 1; i++) {
+    if (obj[keys[i]] == null || typeof obj[keys[i]] !== "object") obj[keys[i]] = {};
+    obj = obj[keys[i]];
+  }
+  obj[keys[keys.length - 1]] = val;
+}
+
+/* ══════════════════════════════════════════════════════
+   ROUTER
+══════════════════════════════════════════════════════ */
+var VALID_PAGES = { home: 1, rx: 1, lab: 1 };
+function goTo(page) {
+  if (!VALID_PAGES[page]) return;
+  stSet("page", page);
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
+  var btns = document.querySelectorAll(".nav-btn[data-page]");
+  for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
+  var pel = document.getElementById("page-" + page);
+  if (pel) pel.classList.add("active");
+  var nbl = document.querySelector(".nav-btn[data-page='" + page + "']");
+  if (nbl) nbl.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* ══════════════════════════════════════════════════════
+   PROGRESS — returns a handle to prevent timer collisions
+   between concurrent (or sequential) module runs
+══════════════════════════════════════════════════════ */
+function progStart(fillId, stepsId, steps) {
+  var fill    = document.getElementById(fillId);
+  var stepsEl = document.getElementById(stepsId);
+  if (!fill || !stepsEl) return { stop: function() {} };
+
+  while (stepsEl.firstChild) stepsEl.removeChild(stepsEl.firstChild);
+
+  for (var i = 0; i < steps.length; i++) {
+    var d   = document.createElement("div");
+    var dot = document.createElement("span");
+    d.className = "step";
+    d.id = stepsId + "_" + i;
+    dot.className = "sdot";
+    d.appendChild(dot);
+    d.appendChild(document.createTextNode(steps[i]));
+    stepsEl.appendChild(d);
+  }
+
+  fill.style.width = "0%";
+
+  var pcts = [];
+  var len = Math.max(steps.length - 1, 1);
+  for (var k = 0; k < steps.length; k++) {
+    pcts.push(Math.round(6 + (k / len) * 88));
+  }
+
+  var step = 0;
+  var timerId = null;
+  var stopped = false;
+
+  function adv() {
+    if (stopped) return;
+    if (step > 0) {
+      var prev = document.getElementById(stepsId + "_" + (step - 1));
+      if (prev) prev.className = "step done";
+    }
+    var cur = document.getElementById(stepsId + "_" + step);
+    if (cur) cur.className = "step active";
+    if (fill) fill.style.width = pcts[step] + "%";
+    step++;
+    if (step < steps.length) timerId = setTimeout(adv, 1700);
+  }
+  adv();
+
+  return {
+    stop: function() {
+      stopped = true;
+      clearTimeout(timerId);
+    }
+  };
+}
+
+function progEnd(fillId, stepsId, ok, handle) {
+  if (handle && typeof handle.stop === "function") handle.stop();
+
+  var fill    = document.getElementById(fillId);
+  var stepsEl = document.getElementById(stepsId);
+
+  if (fill) fill.style.width = ok ? "100%" : "0%";
+  if (stepsEl) {
+    var allSteps = stepsEl.querySelectorAll(".step");
+    for (var i = 0; i < allSteps.length; i++) {
+      allSteps[i].className = ok ? "step done" : "step";
+    }
+  }
+
+  setTimeout(function() {
+    if (fill) {
+      var p = fill.parentNode;
+      while (p && !p.classList.contains("aifeed")) p = p.parentNode;
+      if (p) p.classList.remove("on");
+    }
+    if (stepsEl) {
+      while (stepsEl.firstChild) stepsEl.removeChild(stepsEl.firstChild);
+    }
+  }, ok ? 650 : 280);
+}
+
+/* ══════════════════════════════════════════════════════
+   FILE I/O — strict MIME whitelist, no SVG or wildcard
+══════════════════════════════════════════════════════ */
+var ALLOWED_MIMES = {
+  "image/jpeg": true,
+  "image/jpg":  true,
+  "image/png":  true,
+  "image/webp": true,
+  "image/gif":  true,
+  "image/bmp":  true,
+  "application/pdf": true
+};
+var ALLOWED_EXTS = /\.(jpe?g|png|webp|gif|bmp|pdf)$/i;
+var MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB
+
+function fileRead(file, onDone, onErr) {
+  if (!file) { onErr("No file selected."); return; }
+  if (file.size > MAX_FILE_BYTES) { onErr("File too large. Maximum size is 25 MB."); return; }
+  if (file.size === 0) { onErr("File is empty."); return; }
+
+  var mimeOk = !!ALLOWED_MIMES[file.type];
+  var extOk  = ALLOWED_EXTS.test(file.name);
+  if (!mimeOk && !extOk) {
+    onErr("Unsupported file type. Please use JPG, PNG, WebP, GIF, BMP, or PDF.");
+    return;
+  }
+
+  var effectiveMime = ALLOWED_MIMES[file.type] ? file.type : "image/jpeg";
+
+  var reader = new FileReader();
+  reader.onerror = function() { onErr("Could not read file. Please try again."); };
+  reader.onload  = function(ev) {
+    try {
+      var res = ev && ev.target && ev.target.result;
+      if (typeof res !== "string" || res.indexOf(",") === -1) {
+        onErr("Unexpected file data format."); return;
+      }
+      var comma = res.indexOf(",");
+      var b64   = res.slice(comma + 1);
+      if (!b64) { onErr("File read produced no data."); return; }
+      onDone(b64, effectiveMime, esc(file.name), res);
+    } catch(e) {
+      onErr(e && e.message ? e.message : "File read error.");
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function openPicker(inputId, onFile) {
+  var inp = document.getElementById(inputId);
+  if (!inp) return;
+  inp.onchange = null;
+  try { inp.value = ""; } catch(_) {}
+  inp.onchange = function(ev) {
+    inp.onchange = null;
+    var f = ev && ev.target && ev.target.files && ev.target.files[0];
+    if (f) onFile(f);
+  };
+  inp.click();
+}
+
+function bindZone(zoneId, inputId, onFile) {
+  var zone = document.getElementById(zoneId);
+  if (!zone) return;
+  zone.onclick    = function(e) { if (e.target === zone || zone.contains(e.target)) openPicker(inputId, onFile); };
+  zone.onkeydown  = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPicker(inputId, onFile); } };
+  zone.ondragover = function(e) { e.preventDefault(); e.stopPropagation(); zone.classList.add("hov"); };
+  zone.ondragleave = function(e) { e.preventDefault(); e.stopPropagation(); zone.classList.remove("hov"); };
+  zone.ondrop     = function(e) {
+    e.preventDefault(); e.stopPropagation(); zone.classList.remove("hov");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) onFile(f);
+  };
+}
+
+function setPreview(prefix, name, dataUrl, isImg) {
+  var zone = document.getElementById(prefix + "-zone");
+  if (zone) zone.classList.add("has");
+  var fn = document.getElementById(prefix + "-fn");
+  if (fn) { fn.style.display = "flex"; fn.textContent = "✓ " + name; }
+  if (isImg) {
+    var img  = document.getElementById(prefix + "-pvimg");
+    var wrap = document.getElementById(prefix + "-pvwrap");
+    if (img && typeof dataUrl === "string") img.src = dataUrl;
+    if (wrap) wrap.style.display = "block";
+  }
+}
+
+function clearPreview(prefix, inputId) {
+  stSet(prefix + ".b64", ""); stSet(prefix + ".mime", "");
+  var zone = document.getElementById(prefix + "-zone"); if (zone) zone.classList.remove("has");
+  var fn   = document.getElementById(prefix + "-fn");   if (fn) { fn.style.display = "none"; fn.textContent = ""; }
+  var wrap = document.getElementById(prefix + "-pvwrap"); if (wrap) wrap.style.display = "none";
+  var img  = document.getElementById(prefix + "-pvimg"); if (img) img.removeAttribute("src");
+  try { var inp = document.getElementById(inputId); if (inp) inp.value = ""; } catch(_) {}
+}
+
+/* ══════════════════════════════════════════════════════
+   GEMINI API — AbortController, timeout, structured errors
+══════════════════════════════════════════════════════ */
+var REQUEST_TIMEOUT_MS = 90000;
+var MAX_INPUT_CHARS    = 20000;
+
+function geminiCall(bodyObj, model) {
+  var url;
+  try { url = ApiKey.buildUrl(model || "gemini-2.0-flash"); }
+  catch(e) { return Promise.reject(e); }
+
+  var bodyStr;
+  try { bodyStr = JSON.stringify(bodyObj); }
+  catch(e) { return Promise.reject(new Error("Failed to serialize request payload.")); }
+
+  var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var signal     = controller ? controller.signal : undefined;
+  var timeoutId  = setTimeout(function() {
+    if (controller) controller.abort();
+  }, REQUEST_TIMEOUT_MS);
+
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: bodyStr,
+    signal: signal
+  }).then(function(resp) {
+    clearTimeout(timeoutId);
+    if (!resp.ok) {
+      return resp.text().then(function(txt) {
+        var msg = "API error " + resp.status;
+        try {
+          var j = JSON.parse(txt);
+          if (j && j.error && typeof j.error.message === "string") msg = j.error.message;
+        } catch(_) {}
+        if (resp.status === 400) msg = "Invalid request: " + msg;
+        if (resp.status === 403) msg = "API key invalid or quota exceeded.";
+        if (resp.status === 429) msg = "Rate limit reached. Please wait a moment and try again.";
+        throw new Error(msg);
+      });
+    }
+    return resp.json();
+  }).then(function(d) {
+    if (!d || typeof d !== "object") throw new Error("Unexpected empty API response.");
+    if (d.error) throw new Error((d.error.message || "API error.") + "");
+    var cands = d.candidates;
+    if (!Array.isArray(cands) || cands.length === 0) throw new Error("No response from AI. Please try again.");
+    var cand = cands[0];
+    if (cand.finishReason === "SAFETY") throw new Error("Content blocked by safety filter. Please rephrase your input.");
+    if (cand.finishReason === "RECITATION") throw new Error("Response blocked. Please try again.");
+    var content = cand.content;
+    if (!content || !Array.isArray(content.parts)) throw new Error("Unexpected response structure from AI.");
+    var text = "";
+    for (var i = 0; i < content.parts.length; i++) {
+      var pt = content.parts[i];
+      if (pt && typeof pt.text === "string") text += pt.text;
+    }
+    if (!text.trim()) throw new Error("AI returned an empty response. Please try again.");
+    return text;
+  }).catch(function(err) {
+    clearTimeout(timeoutId);
+    if (err && (err.name === "AbortError" || (err.message && err.message.indexOf("abort") !== -1))) {
+      throw new Error("Request timed out after 90 seconds. Please try again.");
+    }
+    throw err;
+  });
+}
+
+function geminiVision(b64, mime, prompt, systemText) {
+  if (!b64 || !mime) return Promise.reject(new Error("Missing image data."));
+  var body = {
+    contents: [{ role: "user", parts: [
+      { inlineData: { mimeType: mime, data: b64 } },
+      { text: prompt }
+    ]}],
+    generationConfig: { maxOutputTokens: 8192, temperature: 0.05, topP: 0.9 }
+  };
+  if (systemText) body.systemInstruction = { parts: [{ text: systemText }] };
+  return geminiCall(body, "gemini-2.0-flash");
+}
+
+function geminiText(prompt, systemText) {
+  var body = {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { maxOutputTokens: 8192, temperature: 0.05, topP: 0.9 }
+  };
+  if (systemText) body.systemInstruction = { parts: [{ text: systemText }] };
+  return geminiCall(body, "gemini-2.0-flash");
+}
+
+/* ══════════════════════════════════════════════════════
+   RETRY — exponential backoff, clean API
+══════════════════════════════════════════════════════ */
+function withRetry(fn, maxAttempts, baseDelayMs) {
+  maxAttempts  = maxAttempts  || 3;
+  baseDelayMs  = baseDelayMs  || 1000;
+  function attempt(n) {
+    return fn(n).then(null, function(err) {
+      if (n >= maxAttempts) throw err;
+      var delay = baseDelayMs * Math.pow(1.5, n - 1);
+      console.warn("[CareLoop] Attempt " + n + " failed. Retrying in " + delay + "ms.", err && err.message);
+      return new Promise(function(res) { setTimeout(res, delay); })
+        .then(function() { return attempt(n + 1); });
+    });
+  }
+  return attempt(1);
+}
+
+/* ══════════════════════════════════════════════════════
+   ROBUST JSON PARSER — 7 strategies, never throws on bad input
+══════════════════════════════════════════════════════ */
+function robustParse(raw) {
+  if (!raw || typeof raw !== "string") throw new Error("AI returned empty response.");
+  var t = raw.trim();
+
+  // S1: direct parse
+  try { return JSON.parse(t); } catch(_) {}
+  // S2: strip markdown fences
+  t = t.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  try { return JSON.parse(t); } catch(_) {}
+  // S3: extract first { … } block
+  var depth = 0, start = -1, end = -1;
+  for (var i = 0; i < t.length; i++) {
+    if (t[i] === "{") { if (depth === 0) start = i; depth++; }
+    else if (t[i] === "}") { depth--; if (depth === 0) { end = i; break; } }
+  }
+  if (start !== -1 && end !== -1) {
+    var c = t.slice(start, end + 1);
+    try { return JSON.parse(c); } catch(_) {}
+    // S4: trailing commas
+    var c2 = c.replace(/,(\s*[}\]])/g, "$1");
+    try { return JSON.parse(c2); } catch(_) {}
+    // S5: control characters
+    var c3 = c2.replace(/[\x00-\x09\x0b\x0c\x0e-\x1f\x7f]/g, " ");
+    try { return JSON.parse(c3); } catch(_) {}
+    // S6: unquoted keys
+    var c4 = c3
+      .replace(/([{,]\s*)([a-zA-Z_][a-zA-Z0-9_]*)\s*:/g, '$1"$2":')
+      .replace(/:\s*'([^']*)'/g, ':"$1"')
+      .replace(/,(\s*[}\]])/g, "$1");
+    try { return JSON.parse(c4); } catch(_) {}
+    // S7: escape bare newlines inside strings
+    var c5 = c4.replace(/"((?:[^"\\]|\\.)*)"/g, function(m, s) {
+      return '"' + s.replace(/\n/g, "\\n").replace(/\r/g, "") + '"';
+    });
+    try { return JSON.parse(c5); } catch(_) {}
+  }
+  throw new Error("Could not parse AI response. Please try again.");
+}
+
+/* ══════════════════════════════════════════════════════
+   IMAGE TEXT EXTRACTION
+══════════════════════════════════════════════════════ */
+function extractTextFromImage(b64, mime, type) {
+  var isRx = type === "rx";
+  var prompt = isRx
+    ? "Read this medical prescription image carefully. Extract ALL text exactly as written — every medicine name, dosage, frequency, duration, instructions. Include handwritten text. Output raw text only, verbatim."
+    : "Read this medical lab report image carefully. Extract ALL text — every test name, value, unit, reference range, patient info, and date. Output raw text only, verbatim.";
+  var system = "You are a medical document OCR engine. Output only the exact text found in the image. Do not interpret, summarize, reformat, or add anything. Raw text only.";
+  return geminiVision(b64, mime, prompt, system).then(function(text) {
+    if (!text || text.trim().length < 5) {
+      throw new Error("Image appears blank or unreadable. Please ensure the image is clear and try again.");
+    }
+    return text;
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   FDA LOOKUP — non-blocking, safe, no double-encoding
+══════════════════════════════════════════════════════ */
+function fdaLookup(name) {
+  if (!name || typeof name !== "string" || !name.trim()) return Promise.resolve("");
+  var url = "https://api.fda.gov/drug/label.json?search=openfda.brand_name:"
+    + encodeURIComponent(name.trim()) + "&limit=1";
+  return new Promise(function(resolve) {
+    var settled = false;
+    var timer = setTimeout(function() {
+      if (!settled) { settled = true; resolve(""); }
+    }, 5000);
+    fetch(url).then(function(r) {
+      if (!r.ok) throw new Error("FDA API " + r.status);
+      return r.json();
+    }).then(function(res) {
+      if (settled) return; settled = true; clearTimeout(timer);
+      if (!res || !Array.isArray(res.results) || !res.results[0]) { resolve(""); return; }
+      var r = res.results[0];
+      var p = (r.purpose && r.purpose[0])
+           || (r.indications_and_usage && r.indications_and_usage[0])
+           || "";
+      resolve(p.length > 100 ? p.slice(0, 100) + "…" : p);
+    }).catch(function() {
+      if (!settled) { settled = true; clearTimeout(timer); resolve(""); }
+    });
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   RXLENS SYSTEM PROMPT
+══════════════════════════════════════════════════════ */
+var RX_SYSTEM = [
+  "You are RxLens, a medical prescription interpreter.",
+  "Extract every medicine. Never invent medicines not present. Unknown fields = 'Not specified'.",
+  "TIMING CODES: 1-0-1=morning+night, 0-0-1=night only, 1-1-1=three times daily, 1-0-0=morning only.",
+  "OD=once daily, BD=twice daily, TDS/TID=3x daily, QID=4x daily, SOS/PRN=as needed.",
+  "AC=before food, PC=after food, HS=bedtime. Tab=Tablet, Cap=Capsule, Syr=Syrup, Inj=Injection.",
+  "Return ONLY valid JSON, no markdown, no preamble, starting with { ending with }.",
+  'Schema: {"medicines":[{"name":"","generic":"","form":"Tablet|Capsule|Syrup|Cream|Drops|Injection|Other","dosage":"","frequency":"","timing":{"morning":false,"afternoon":false,"night":false,"as_needed":false},"food":"After food|Before food|With food|Not specified","duration":"","route":"Oral|Topical|External|Injection|Eye|Ear|Nasal","instruction":"","note":""}],"general_instructions":[],"review_date":"","additional_notes":""}'
+].join("\n");
+
+/* ══════════════════════════════════════════════════════
+   LABLENS SYSTEM PROMPT
+══════════════════════════════════════════════════════ */
+var LAB_SYSTEM = [
+  "You are LabLens, a clinical laboratory report interpreter.",
+  "Extract every test result. Identify Normal/High/Low/Critical using reference ranges provided.",
+  "Clinical meanings must be understandable by a non-medical patient, not a doctor.",
+  "Return ONLY valid JSON, no markdown, no preamble, starting with { ending with }.",
+  'Schema: {"patient":{"name":"","age":"","gender":"","date":""},"overall_risk":"low|moderate|high","overall_summary":"","tests":[{"test_name":"","value":"","unit":"","reference_range":"","status":"Normal|High|Low|Critical","clinical_meaning":""}],"critical_flags":[],"recommendations":[],"doctor_questions":[]}'
+].join("\n");
+
+/* ══════════════════════════════════════════════════════
+   RXLENS MODULE
+══════════════════════════════════════════════════════ */
+var RxLens = (function() {
+  var STEPS = [
+    "Reading prescription image…",
+    "Extracting all text…",
+    "Identifying medicines…",
+    "Parsing dosages & timing…",
+    "Looking up FDA data…",
+    "Building your medicine plan…"
+  ];
+  var _lastRaw = "";
+
+  function setBtn(loading) {
+    var btn = document.getElementById("rx-gobtn");
+    var ico = document.getElementById("rx-goico");
+    var txt = document.getElementById("rx-gotxt");
+    var sub = document.getElementById("rx-gosub");
+    if (!btn) return;
+    btn.disabled = !!loading;
+    if (ico) { ico.className = loading ? "spin" : ""; ico.textContent = loading ? "" : "✨"; }
+    if (txt) txt.textContent = loading ? "Analyzing…" : "Analyze Prescription";
+    if (sub) sub.textContent = loading ? "Gemini AI is reading your prescription…" : "Gemini Vision · FDA Data";
+  }
+
+  function doInterpret(rawText, lang) {
+    var prompt = "Prescription text:\n\n" + rawText.slice(0, MAX_INPUT_CHARS);
+    if (lang && lang !== "English") {
+      prompt += "\n\nIMPORTANT: Write the 'instruction' field for each medicine in " + lang + " language.";
+    }
+    return geminiText(prompt, RX_SYSTEM).then(function(resp) {
+      var data = robustParse(resp);
+      if (!data || !Array.isArray(data.medicines)) throw new Error("Invalid response structure.");
+      if (data.medicines.length === 0) throw new Error("No medicines found. Please check the image quality or text.");
+      return data;
+    });
+  }
+
+  function run() {
+    if (stGet("rx.running")) return;
+    requireKey(function() {
+      var txtEl  = document.getElementById("rx-txt");
+      var langEl = document.getElementById("rx-lang");
+      var txt    = txtEl  ? txtEl.value.trim()  : "";
+      var lang   = langEl ? langEl.value        : "English";
+      var b64    = stGet("rx.b64");
+      var mime   = stGet("rx.mime");
+      if (!txt && !b64) { showToast("⚠️ Upload an image or paste text first."); return; }
+      if (txt.length > MAX_INPUT_CHARS) { showToast("⚠️ Text too long. Limit: " + MAX_INPUT_CHARS + " characters."); return; }
+
+      stSet("rx.running", true);
+      setBtn(true);
+      var feed = document.getElementById("rx-feed");
+      if (feed) feed.classList.add("on");
+      var handle = progStart("rx-fill", "rx-steps", STEPS);
+
+      var rawText = txt;
+      var step1   = b64
+        ? extractTextFromImage(b64, mime, "rx").then(function(t) { _lastRaw = t; rawText = t; })
+        : Promise.resolve().then(function() { _lastRaw = txt; });
+
+      step1
+        .then(function() {
+          return withRetry(function() { return doInterpret(rawText, lang); });
+        })
+        .then(function(data) {
+          var meds = Array.isArray(data.medicines) ? data.medicines : [];
+          var fdaPs = meds.map(function(m) {
+            return fdaLookup(m.name).then(function(p) { m.fdaPurpose = p || ""; });
+          });
+          return Promise.all(fdaPs).then(function() { return data; });
+        })
+        .then(function(data) {
+          progEnd("rx-fill", "rx-steps", true, handle);
+          stSet("rx.result", { data: data, raw: rawText });
+          renderResult(data, rawText);
+        })
+        .then(null, function(err) {
+          progEnd("rx-fill", "rx-steps", false, handle);
+          var msg = (err && typeof err.message === "string") ? err.message : String(err || "Analysis failed.");
+          console.error("[RxLens]", msg);
+          renderError(msg);
+        })
+        .then(function() {
+          stSet("rx.running", false);
+          setBtn(false);
+        });
+    });
+  }
+
+  function renderResult(d, raw) {
+    var emptyEl  = document.getElementById("rx-empty");
+    var resultEl = document.getElementById("rx-result");
+    var bodyEl   = document.getElementById("rx-body");
+    var chipEl   = document.getElementById("rx-chip");
+    if (!bodyEl) return;
+    if (emptyEl)  emptyEl.style.display  = "none";
+    if (resultEl) resultEl.style.display = "block";
+
+    var meds = Array.isArray(d.medicines) ? d.medicines : [];
+    if (chipEl) chipEl.textContent = meds.length + " medicine" + (meds.length !== 1 ? "s" : "") + " found";
+
+    var html = [];
+    var riskCls  = meds.length > 5 ? "risk risk-mod" : "risk risk-low";
+    var riskIco  = meds.length > 5 ? "⚠️" : "✅";
+    var riskLbl  = meds.length > 5 ? "MODERATE" : "LOW RISK";
+    var riskDesc = meds.length > 5
+      ? "Multiple medicines prescribed. Take each exactly as directed."
+      : "Follow your doctor's instructions for each medicine.";
+
+    html.push('<div class="' + riskCls + '" role="alert">');
+    html.push('<span class="risk-ico">' + riskIco + '</span>');
+    html.push('<div><div class="risk-lbl">' + esc(riskLbl) + '</div>');
+    html.push('<div class="risk-desc">' + esc(riskDesc) + '</div></div></div>');
+    html.push('<div class="slbl">💊 Medicine Plan</div>');
+
+    for (var i = 0; i < meds.length; i++) {
+      var m     = meds[i] || {};
+      var isTop = m.route === "Topical" || m.route === "External";
+      var isInj = m.route && m.route.indexOf("Injection") !== -1;
+      var isAsN = m.timing && m.timing.as_needed;
+      var isSoap = m.form && m.form.toLowerCase() === "soap";
+
+      html.push('<div class="mcard2" style="animation-delay:' + (i * 0.055) + 's">');
+      html.push('<div class="mhd"><div class="mnw">');
+      html.push('<div class="mname">' + esc(m.name || "Unknown") + '</div>');
+      if (m.generic) html.push('<div class="mgen">' + esc(m.generic) + '</div>');
+      if (m.form)    html.push('<div class="mform">' + esc(m.form) + '</div>');
+      html.push('</div><div class="mnum">' + (i + 1) + '</div></div>');
+
+      html.push('<div class="chips">');
+      if (m.dosage    && m.dosage    !== "Not specified") html.push('<span class="chip2 cd">💊 ' + esc(m.dosage) + '</span>');
+      if (m.frequency && m.frequency !== "Not specified") html.push('<span class="chip2 cf">🔄 ' + esc(m.frequency) + '</span>');
+      if (m.duration  && m.duration  !== "Not specified") html.push('<span class="chip2 ct">📅 ' + esc(m.duration) + '</span>');
+      if (m.food && m.food !== "Not specified" && m.food !== "Not applicable") html.push('<span class="chip2 co">🍽️ ' + esc(m.food) + '</span>');
+      if (isInj)              html.push('<span class="chip2 cr">🏥 Hospital</span>');
+      if (isTop && !isSoap)   html.push('<span class="chip2 cg">🧴 Apply to skin</span>');
+      if (isSoap)             html.push('<span class="chip2 cg">🧼 External</span>');
+      if (isAsN)              html.push('<span class="chip2 ct">🔔 When needed</span>');
+      html.push('</div>');
+
+      if (!isInj && !isAsN && !isSoap && m.timing) {
+        html.push('<div class="schrow">');
+        html.push('<div class="sb ' + (m.timing.morning   ? "on" : "off") + '"><span class="sb-ico">🌅</span>Morning</div>');
+        html.push('<div class="sb ' + (m.timing.afternoon ? "on" : "off") + '"><span class="sb-ico">☀️</span>Afternoon</div>');
+        html.push('<div class="sb ' + (m.timing.night     ? "on" : "off") + '"><span class="sb-ico">🌙</span>Night</div>');
+        html.push('</div>');
+      }
+      if (m.instruction) html.push('<div class="minstr">'   + esc(m.instruction)  + '</div>');
+      if (m.fdaPurpose)  html.push('<div class="mfda">🏥 FDA: ' + esc(m.fdaPurpose) + '</div>');
+      if (m.note)        html.push('<div class="mnote">⚠️ ' + esc(m.note)        + '</div>');
+      if (isTop || isSoap) html.push('<div class="mnote" style="color:var(--g2)">ℹ️ External — do not swallow.</div>');
+      html.push('</div>');
+    }
+
+    html.push('<div class="slbl">📖 How to Take</div>');
+    for (var j = 0; j < meds.length; j++) {
+      html.push('<div class="ic ic-bl" style="animation-delay:' + (j * 0.04) + 's">');
+      html.push('<span class="ic-ico">→</span>');
+      html.push('<div><strong>' + esc(meds[j].name || "") + '</strong> — ' + esc(meds[j].instruction || "Follow doctor's instructions.") + '</div>');
+      html.push('</div>');
+    }
+
+    var gi = Array.isArray(d.general_instructions) ? d.general_instructions : [];
+    if (gi.length > 0) {
+      html.push('<div class="slbl">📋 General Instructions</div>');
+      var icons = ["⏰", "✅", "💧", "🔔"];
+      for (var k = 0; k < gi.length; k++) {
+        if (gi[k]) {
+          html.push('<div class="ic ic-or" style="animation-delay:' + (k * 0.05) + 's">');
+          html.push('<span class="ic-ico">' + icons[k % icons.length] + '</span>' + esc(gi[k]) + '</div>');
+        }
+      }
+    }
+    if (d.review_date && d.review_date !== "Not specified") {
+      html.push('<div class="ic ic-gr"><span class="ic-ico">📅</span><strong>Review:</strong> ' + esc(d.review_date) + '</div>');
+    }
+    if (d.additional_notes) {
+      html.push('<div class="ic ic-ye"><span class="ic-ico">📌</span>' + esc(d.additional_notes) + '</div>');
+    }
+
+    html.push('<button class="rawtgl" type="button" id="rx-rawtgl">🔍 View extracted text</button>');
+    html.push('<div class="rawbox" id="rx-rawbox"></div>');
+    html.push('<div class="disc">⚠️ RxLens is informational only. Always follow your doctor\'s instructions. Not a substitute for professional medical advice.</div>');
+
+    bodyEl.innerHTML = html.join("");
+    bodyEl.scrollTop = 0;
+
+    var rawbox = document.getElementById("rx-rawbox");
+    if (rawbox) rawbox.textContent = typeof raw === "string" ? raw : "";
+
+    var tgl = document.getElementById("rx-rawtgl");
+    if (tgl) {
+      tgl.onclick = function() {
+        var rb = document.getElementById("rx-rawbox");
+        if (!rb) return;
+        var showing = rb.style.display === "block";
+        rb.style.display = showing ? "none" : "block";
+        tgl.textContent = showing ? "🔍 View extracted text" : "🔍 Hide text";
+      };
+    }
+  }
+
+  function renderError(msg) {
+    var emptyEl  = document.getElementById("rx-empty");
+    var resultEl = document.getElementById("rx-result");
+    var bodyEl   = document.getElementById("rx-body");
+    var chipEl   = document.getElementById("rx-chip");
+    if (emptyEl)  emptyEl.style.display  = "none";
+    if (resultEl) resultEl.style.display = "block";
+    if (chipEl)   chipEl.textContent     = "Error";
+    if (bodyEl) {
+      var frag = document.createDocumentFragment();
+      var card = document.createElement("div"); card.className = "errcard";
+      var title = document.createElement("div"); title.className = "errtitle"; title.textContent = "✗ Could not read prescription";
+      var desc  = document.createElement("div"); desc.className  = "errmsg";   desc.textContent  = msg || "Analysis failed. Please try again.";
+      var btn   = document.createElement("button"); btn.className = "errretry"; btn.type = "button"; btn.textContent = "↩ Try Again";
+      btn.onclick = run;
+      card.appendChild(title); card.appendChild(desc); card.appendChild(btn);
+      frag.appendChild(card);
+      bodyEl.innerHTML = "";
+      bodyEl.appendChild(frag);
+    }
+  }
+
+  function speak() {
+    if (!window.speechSynthesis) { showToast("Voice not supported in this browser."); return; }
+    window.speechSynthesis.cancel();
+    var cur = stGet("rx.result");
+    if (!cur || !cur.data) { showToast("Analyze a prescription first."); return; }
+    var langEl = document.getElementById("rx-lang");
+    var lang   = langEl ? langEl.value : "English";
+    var lmap   = { Hindi:"hi-IN",Telugu:"te-IN",Tamil:"ta-IN",Bengali:"bn-IN",Kannada:"kn-IN",Spanish:"es-ES",French:"fr-FR",Arabic:"ar-SA",English:"en-US" };
+    var meds   = Array.isArray(cur.data.medicines) ? cur.data.medicines : [];
+    var txt    = "";
+    for (var i = 0; i < meds.length; i++) {
+      txt += "Medicine " + (i + 1) + ": " + (meds[i].name || "") + ". " + (meds[i].instruction || "") + ". ";
+    }
+    if (!txt.trim()) { showToast("Nothing to speak."); return; }
+    var utt  = new SpeechSynthesisUtterance(txt);
+    utt.lang = lmap[lang] || "en-US";
+    utt.rate = 0.88;
+    window.speechSynthesis.speak(utt);
+    showToast("🔊 Speaking…");
+  }
+
+  function copyResult() {
+    var el = document.getElementById("rx-body");
+    if (!el || !el.innerText.trim()) { showToast("Nothing to copy."); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.innerText)
+        .then(function() { showToast("✅ Copied!"); })
+        .catch(function() { showToast("Copy failed."); });
+    } else {
+      showToast("Copy not supported in this browser.");
+    }
+  }
+
+  function whatsapp() {
+    var cur = stGet("rx.result");
+    if (!cur || !cur.data) { showToast("Analyze a prescription first."); return; }
+    var d    = cur.data;
+    var meds = Array.isArray(d.medicines) ? d.medicines : [];
+    var lines = ["💊 *CareLoop RxLens — Medicine Plan*\n"];
+    for (var i = 0; i < meds.length; i++) {
+      var m = meds[i] || {};
+      lines.push("*" + (i + 1) + ". " + (m.name || "Unknown") + "*");
+      if (m.dosage    && m.dosage    !== "Not specified") lines.push("  Dose: " + m.dosage);
+      if (m.instruction) lines.push("  " + m.instruction);
+      if (m.duration  && m.duration  !== "Not specified") lines.push("  Duration: " + m.duration);
+      lines.push("");
+    }
+    if (d.review_date && d.review_date !== "Not specified") lines.push("📅 Review: " + d.review_date);
+    lines.push("\n_CareLoop AI — For reference only_");
+    var url = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  return { run: run, speak: speak, copyResult: copyResult, whatsapp: whatsapp };
+}());
+
+/* ══════════════════════════════════════════════════════
+   LABLENS MODULE
+══════════════════════════════════════════════════════ */
+var LabLens = (function() {
+  var STEPS = [
+    "Reading lab report image…",
+    "Extracting test values…",
+    "Analyzing each parameter…",
+    "Scoring risk levels…",
+    "Building recommendations…",
+    "Preparing your report…"
+  ];
+
+  function setBtn(loading) {
+    var btn = document.getElementById("lab-gobtn");
+    var ico = document.getElementById("lab-goico");
+    var txt = document.getElementById("lab-gotxt");
+    var sub = document.getElementById("lab-gosub");
+    if (!btn) return;
+    btn.disabled = !!loading;
+    if (ico) { ico.className = loading ? "spin spin-lab" : ""; ico.textContent = loading ? "" : "🔬"; }
+    if (txt) txt.textContent = loading ? "Analyzing…" : "Analyze Lab Report";
+    if (sub) sub.textContent = loading ? "Gemini AI is reading your lab report…" : "Gemini Vision · Risk Scoring";
+  }
+
+  function doInterpret(rawText) {
+    return geminiText(rawText.slice(0, MAX_INPUT_CHARS), LAB_SYSTEM).then(function(resp) {
+      var data = robustParse(resp);
+      if (!data || !Array.isArray(data.tests)) throw new Error("Invalid response structure.");
+      if (data.tests.length === 0) throw new Error("No test results found in the report.");
+      return data;
+    });
+  }
+
+  function run() {
+    if (stGet("lab.running")) return;
+    requireKey(function() {
+      var txtEl = document.getElementById("lab-txt");
+      var txt   = txtEl ? txtEl.value.trim() : "";
+      var b64   = stGet("lab.b64");
+      var mime  = stGet("lab.mime");
+      if (!txt && !b64) { showToast("⚠️ Upload a lab report or paste values."); return; }
+      if (txt.length > MAX_INPUT_CHARS) { showToast("⚠️ Text too long. Limit: " + MAX_INPUT_CHARS + " characters."); return; }
+
+      stSet("lab.running", true);
+      setBtn(true);
+      var feed = document.getElementById("lab-feed");
+      if (feed) feed.classList.add("on");
+      var handle = progStart("lab-fill", "lab-steps", STEPS);
+
+      var rawText = txt;
+      var step1   = b64
+        ? extractTextFromImage(b64, mime, "lab").then(function(t) { rawText = t; })
+        : Promise.resolve();
+
+      step1
+        .then(function() { return withRetry(function() { return doInterpret(rawText); }); })
+        .then(function(data) {
+          progEnd("lab-fill", "lab-steps", true, handle);
+          stSet("lab.result", { data: data, raw: rawText });
+          renderResult(data, rawText);
+        })
+        .then(null, function(err) {
+          progEnd("lab-fill", "lab-steps", false, handle);
+          var msg = (err && typeof err.message === "string") ? err.message : String(err || "Analysis failed.");
+          console.error("[LabLens]", msg);
+          renderError(msg);
+        })
+        .then(function() {
+          stSet("lab.running", false);
+          setBtn(false);
+        });
+    });
+  }
+
+  function renderResult(d, raw) {
+    var emptyEl  = document.getElementById("lab-empty");
+    var resultEl = document.getElementById("lab-result");
+    var bodyEl   = document.getElementById("lab-body");
+    var chipEl   = document.getElementById("lab-chip");
+    if (!bodyEl) return;
+    if (emptyEl)  emptyEl.style.display  = "none";
+    if (resultEl) resultEl.style.display = "block";
+
+    var tests = Array.isArray(d.tests) ? d.tests : [];
+    if (chipEl) chipEl.textContent = tests.length + " test" + (tests.length !== 1 ? "s" : "") + " analyzed";
+
+    var html = [];
+
+    if (d.patient && (d.patient.name || d.patient.date)) {
+      html.push('<div class="ic ic-bl" style="margin-bottom:9px"><span class="ic-ico">👤</span><div>');
+      if (d.patient.name)   html.push('<strong>' + esc(d.patient.name) + '</strong>');
+      if (d.patient.age)    html.push(' · ' + esc(d.patient.age));
+      if (d.patient.gender) html.push(' · ' + esc(d.patient.gender));
+      if (d.patient.date)   html.push('<br/><small style="color:var(--mute)">Date: ' + esc(d.patient.date) + '</small>');
+      html.push('</div></div>');
+    }
+
+    var rsk    = d.overall_risk || "low";
+    var ovcls  = { low:"ov-low", moderate:"ov-mod", high:"ov-hi" }[rsk]       || "ov-low";
+    var ovico  = { low:"✅",     moderate:"⚠️",      high:"🚨"   }[rsk]       || "✅";
+    var ovlbl  = { low:"LOW RISK", moderate:"MODERATE RISK", high:"HIGH RISK" }[rsk] || "LOW RISK";
+    var ovcol  = { low:"var(--g1)", moderate:"var(--g5)", high:"var(--g4)"    }[rsk] || "var(--g1)";
+
+    html.push('<div class="overall ' + ovcls + '" role="alert">');
+    html.push('<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">');
+    html.push('<span style="font-size:18px">' + ovico + '</span>');
+    html.push('<span style="font-family:\'JetBrains Mono\',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:' + ovcol + '">' + esc(ovlbl) + '</span>');
+    html.push('</div>');
+    if (d.overall_summary) html.push('<div style="font-size:11px;color:var(--mute);line-height:1.55">' + esc(d.overall_summary) + '</div>');
+    html.push('</div>');
+
+    var cf = Array.isArray(d.critical_flags) ? d.critical_flags : [];
+    if (cf.length > 0) {
+      html.push('<div class="slbl">🚨 Critical</div>');
+      for (var fi = 0; fi < cf.length; fi++) {
+        if (cf[fi]) html.push('<div class="ic ic-re"><span class="ic-ico">🚨</span>' + esc(cf[fi]) + '</div>');
+      }
+    }
+
+    html.push('<div class="slbl">🧪 Test Results</div>');
+    var statusMap = { Normal:"st-n", High:"st-h", Low:"st-l", Critical:"st-c" };
+    var colorMap  = { Normal:"var(--g1)", High:"var(--g4)", Low:"var(--g5)", Critical:"var(--g4)" };
+    var barWMap   = { Normal:55, High:85, Low:25, Critical:95 };
+
+    for (var ti = 0; ti < tests.length; ti++) {
+      var t   = tests[ti] || {};
+      var sc  = statusMap[t.status]  || "st-n";
+      var col = colorMap[t.status]   || "var(--g1)";
+      var bw  = barWMap[t.status]    !== undefined ? barWMap[t.status] : 55;
+
+      html.push('<div class="lcard" style="animation-delay:' + (ti * 0.05) + 's">');
+      html.push('<div class="ltest"><span>' + esc(t.test_name || "—") + '</span>');
+      html.push('<span class="stag ' + sc + '">' + esc(t.status || "—") + '</span></div>');
+      html.push('<div class="lval-row">');
+      html.push('<span class="lval" style="color:' + col + '">' + esc(t.value || "—") + '</span>');
+      if (t.unit) html.push('<span class="lunit">' + esc(t.unit) + '</span>');
+      html.push('</div>');
+      if (t.reference_range) html.push('<div class="lrange">Normal: ' + esc(t.reference_range) + '</div>');
+      html.push('<div class="lbar"><div class="lbar-fill" style="width:' + bw + '%;background:' + col + '"></div></div>');
+      if (t.clinical_meaning) html.push('<div class="lmeaning">' + esc(t.clinical_meaning) + '</div>');
+      html.push('</div>');
+    }
+
+    var recs = Array.isArray(d.recommendations) ? d.recommendations : [];
+    if (recs.length > 0) {
+      html.push('<div class="slbl">💡 Recommendations</div>');
+      for (var ri = 0; ri < recs.length; ri++) {
+        if (recs[ri]) {
+          html.push('<div class="ic ic-gr" style="animation-delay:' + (ri * 0.04) + 's">');
+          html.push('<span class="ic-ico">✓</span>' + esc(recs[ri]) + '</div>');
+        }
+      }
+    }
+
+    var dqs = Array.isArray(d.doctor_questions) ? d.doctor_questions : [];
+    if (dqs.length > 0) {
+      html.push('<div class="dpanel"><div class="dpanel-title">❓ Ask Your Doctor</div>');
+      for (var qi = 0; qi < dqs.length; qi++) {
+        if (dqs[qi]) {
+          html.push('<div class="dq"><span style="color:var(--g2);font-size:9px;flex-shrink:0;font-weight:700">Q</span>' + esc(dqs[qi]) + '</div>');
+        }
+      }
+      html.push('</div>');
+    }
+
+    html.push('<div class="disc">⚠️ LabLens is informational only. Always consult your doctor for clinical decisions. Not a substitute for professional medical advice.</div>');
+
+    bodyEl.innerHTML = html.join("");
+    bodyEl.scrollTop = 0;
+  }
+
+  function renderError(msg) {
+    var emptyEl  = document.getElementById("lab-empty");
+    var resultEl = document.getElementById("lab-result");
+    var bodyEl   = document.getElementById("lab-body");
+    var chipEl   = document.getElementById("lab-chip");
+    if (emptyEl)  emptyEl.style.display  = "none";
+    if (resultEl) resultEl.style.display = "block";
+    if (chipEl)   chipEl.textContent     = "Error";
+    if (bodyEl) {
+      var frag  = document.createDocumentFragment();
+      var card  = document.createElement("div"); card.className  = "errcard";
+      var title = document.createElement("div"); title.className = "errtitle"; title.textContent = "✗ Could not analyze lab report";
+      var desc  = document.createElement("div"); desc.className  = "errmsg";   desc.textContent  = msg || "Analysis failed. Please try again.";
+      var btn   = document.createElement("button"); btn.className = "errretry"; btn.type = "button"; btn.textContent = "↩ Try Again";
+      btn.onclick = run;
+      card.appendChild(title); card.appendChild(desc); card.appendChild(btn);
+      frag.appendChild(card);
+      bodyEl.innerHTML = "";
+      bodyEl.appendChild(frag);
+    }
+  }
+
+  function copyResult() {
+    var el = document.getElementById("lab-body");
+    if (!el || !el.innerText.trim()) { showToast("Nothing to copy."); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.innerText)
+        .then(function() { showToast("✅ Copied!"); })
+        .catch(function() { showToast("Copy failed."); });
+    } else {
+      showToast("Copy not supported in this browser.");
+    }
+  }
+
+  return { run: run, copyResult: copyResult };
+}());
+
+/* ══════════════════════════════════════════════════════
+   RENDER: NAV — DOM methods only, no innerHTML
+══════════════════════════════════════════════════════ */
+function renderNav() {
+  var nav = document.getElementById("navbar");
+  if (!nav) return;
+
+  // Logo
+  var logoBtn = document.createElement("button");
+  logoBtn.className = "logo";
+  logoBtn.setAttribute("aria-label", "CareLoop home");
+  var pill = document.createElement("span"); pill.className = "logo-pill"; pill.textContent = "CareLoop";
+  var tag  = document.createElement("span"); tag.className  = "logo-tag";  tag.textContent  = "AI Medical";
+  logoBtn.appendChild(pill); logoBtn.appendChild(tag);
+  logoBtn.onclick = function() { goTo("home"); };
+  nav.appendChild(logoBtn);
+
+  // Right side
+  var rightDiv = document.createElement("div");
+  rightDiv.className = "nav-right";
+
+  // Nav links
+  var linksDiv = document.createElement("div");
+  linksDiv.className = "nav-links";
+  var pages = [["home","Home"],["rx","RxLens"],["lab","LabLens"]];
+  for (var i = 0; i < pages.length; i++) {
+    (function(p) {
+      var btn = document.createElement("button");
+      btn.className = "nav-btn";
+      btn.setAttribute("data-page", p[0]);
+      btn.textContent = p[1];
+      btn.onclick = function() { goTo(p[0]); };
+      linksDiv.appendChild(btn);
+    })(pages[i]);
+  }
+
+  // API key button
+  var keyBtn = document.createElement("button");
+  keyBtn.className = "nav-key-btn";
+  keyBtn.title = "Manage API Key";
+  keyBtn.setAttribute("aria-label", "Manage API Key");
+  var keyDot = document.createElement("span");
+  keyDot.className = "nav-key-dot";
+  keyDot.id = "key-dot";
+  var keyTxt = document.createElement("span");
+  keyTxt.textContent = "API Key";
+  keyBtn.appendChild(keyDot); keyBtn.appendChild(keyTxt);
+  keyBtn.onclick = function() { showKeyModal(null); };
+
+  rightDiv.appendChild(linksDiv);
+  rightDiv.appendChild(keyBtn);
+  nav.appendChild(rightDiv);
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDER: HOME PAGE
+══════════════════════════════════════════════════════ */
+function renderHome() {
+  var el = document.getElementById("page-home");
+  if (!el) return;
+  el.innerHTML = [
+    '<div class="hero">',
+    '  <div class="hero-pill"><span class="dot"></span>Powered by Gemini 2.0 Flash</div>',
+    '  <h1>Medical Documents<br/><span class="grad">Decoded Instantly</span></h1>',
+    '  <p class="hero-sub">Upload any prescription or lab report. Gemini reads every word — even handwritten — and gives you a clear, complete breakdown.</p>',
+    '  <div class="hero-btns">',
+    '    <button class="btn-g" id="h-rx">💊 Analyze Prescription</button>',
+    '    <button class="btn-o" id="h-lab">🧪 Analyze Lab Report</button>',
+    '  </div>',
+    '  <div class="hero-cards">',
+    '    <div class="hcard"><div class="hcard-lbl">Hemoglobin</div><div class="hcard-val">9.2 <small style="font-size:11px;color:var(--mute)">g/dL</small></div><span class="hcard-tag tbd">↓ Low</span></div>',
+    '    <div class="hcard"><div class="hcard-lbl">Blood Sugar</div><div class="hcard-val">142 <small style="font-size:11px;color:var(--mute)">mg/dL</small></div><span class="hcard-tag twn">↑ High</span></div>',
+    '    <div class="hcard"><div class="hcard-lbl">Creatinine</div><div class="hcard-val">1.1 <small style="font-size:11px;color:var(--mute)">mg/dL</small></div><span class="hcard-tag tok">✓ Normal</span></div>',
+    '  </div>',
+    '</div>',
+    '<div class="section">',
+    '  <div class="eye">Why CareLoop</div>',
+    '  <div class="sec-h">Medical AI That Works</div>',
+    '  <p class="sec-s">No jargon. No confusion. Just clear answers from your medical documents.</p>',
+    '  <div class="g3">',
+    '    <div class="wcard"><div class="wcard-ico">👁️</div><div class="wcard-title">Sees Everything</div><div class="wcard-desc">Gemini 2.0 Flash reads handwritten and printed text, even from blurry photos or PDFs.</div></div>',
+    '    <div class="wcard"><div class="wcard-ico">⚡</div><div class="wcard-title">Instant Results</div><div class="wcard-desc">Full prescription or lab analysis in under 30 seconds. No manual data entry needed.</div></div>',
+    '    <div class="wcard"><div class="wcard-ico">🌍</div><div class="wcard-title">Multilingual</div><div class="wcard-desc">Get instructions in Hindi, Telugu, Tamil, Bengali, and 5 more languages.</div></div>',
+    '  </div>',
+    '</div>',
+    '<div class="section" style="padding-top:0">',
+    '  <div class="g2">',
+    '    <div class="mcard" id="mc-rx" tabindex="0" role="button" aria-label="Open RxLens">',
+    '      <span class="mtag t-rx">Prescription</span>',
+    '      <div class="mtitle">RxLens</div>',
+    '      <div class="mdesc">Upload any prescription photo. Get every medicine, dose, timing, and instruction decoded.</div>',
+    '      <div class="mfeats"><div class="mfeat">Handwritten + printed prescriptions</div><div class="mfeat">Timing codes decoded (1-0-1, OD, BD…)</div><div class="mfeat">WhatsApp sharing &amp; voice readout</div></div>',
+    '      <button class="mcta mcta-rx" id="mc-rx-btn" type="button">Open RxLens →</button>',
+    '      <span class="mbg">💊</span>',
+    '    </div>',
+    '    <div class="mcard" id="mc-lab" tabindex="0" role="button" aria-label="Open LabLens">',
+    '      <span class="mtag t-lab">Lab Reports</span>',
+    '      <div class="mtitle">LabLens</div>',
+    '      <div class="mdesc">Upload CBC, LFT, blood sugar, lipid panels and more. Instant clinical interpretation.</div>',
+    '      <div class="mfeats"><div class="mfeat">CBC, LFT, KFT, lipid profile &amp; more</div><div class="mfeat">Normal / High / Low with explanation</div><div class="mfeat">Questions to ask your doctor</div></div>',
+    '      <button class="mcta mcta-lab" id="mc-lab-btn" type="button">Open LabLens →</button>',
+    '      <span class="mbg">🧬</span>',
+    '    </div>',
+    '  </div>',
+    '</div>'
+  ].join("");
+
+  document.getElementById("h-rx").onclick       = function() { goTo("rx"); };
+  document.getElementById("h-lab").onclick      = function() { goTo("lab"); };
+  document.getElementById("mc-rx-btn").onclick  = function(e) { e.stopPropagation(); goTo("rx"); };
+  document.getElementById("mc-lab-btn").onclick = function(e) { e.stopPropagation(); goTo("lab"); };
+  document.getElementById("mc-rx").onclick      = function() { goTo("rx"); };
+  document.getElementById("mc-lab").onclick     = function() { goTo("lab"); };
+  document.getElementById("mc-rx").onkeydown    = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("rx"); } };
+  document.getElementById("mc-lab").onkeydown   = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("lab"); } };
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDER: RXLENS PAGE
+══════════════════════════════════════════════════════ */
+function renderRxPage() {
+  var el = document.getElementById("page-rx");
+  if (!el) return;
+  el.innerHTML = [
+    '<div class="phdr"><div class="phdr-inner">',
+    '  <span class="pbadge pbadge-rx">RxLens</span>',
+    '  <div><div class="ptitle">Prescription Intelligence</div>',
+    '  <div class="psub">Gemini reads any prescription image — handwritten or printed</div></div>',
+    '</div></div>',
+    '<input type="file" id="rx-finp" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.pdf" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"/>',
+    '<div class="alay">',
+    '  <div class="panel">',
+    '    <div class="phd"><div class="phd-title"><div class="phd-ico" style="background:rgba(0,232,150,.1)">💊</div>Upload Prescription</div></div>',
+    '    <div class="pbody">',
+    '      <div class="zone" id="rx-zone" role="button" tabindex="0" aria-label="Click or drag to upload prescription">',
+    '        <span class="zone-ico">📄</span>',
+    '        <div class="zone-title">Drop prescription image here</div>',
+    '        <div class="zone-sub">JPG · PNG · PDF · WebP · Max 25MB<br/>Works with handwritten &amp; printed</div>',
+    '        <div class="zone-fn" id="rx-fn"></div>',
+    '      </div>',
+    '      <div class="pvwrap" id="rx-pvwrap">',
+    '        <img id="rx-pvimg" alt="Prescription preview"/>',
+    '        <div class="pvbadge">✓ Loaded</div>',
+    '        <button class="pvrm" id="rx-pvrm" type="button" aria-label="Remove uploaded file">✕ Remove</button>',
+    '      </div>',
+    '      <button class="ghost" id="rx-demo" type="button">🎬 Load Demo Prescription</button>',
+    '      <div class="or-sep">or paste text</div>',
+    '      <div class="flbl">Prescription Text</div>',
+    '      <textarea id="rx-txt" placeholder="Tab Metformin 500mg 1-0-1 PC&#10;Cap Amlodipine 5mg OD morning&#10;Tab Pantoprazole 40mg AC BD 14 days" aria-label="Paste prescription text" maxlength="20000"></textarea>',
+    '      <div class="lang-row">',
+    '        <label for="rx-lang">🌍 Language</label>',
+    '        <div class="lang-right">',
+    '          <select id="rx-lang" aria-label="Output language">',
+    '            <option>English</option><option>Hindi</option><option>Telugu</option>',
+    '            <option>Tamil</option><option>Bengali</option><option>Kannada</option>',
+    '            <option>Spanish</option><option>French</option><option>Arabic</option>',
+    '          </select>',
+    '          <span class="lang-hint">Patient instructions translated</span>',
+    '        </div>',
+    '      </div>',
+    '      <button class="gobtn" id="rx-gobtn" type="button" aria-label="Analyze prescription">',
+    '        <div class="go-inner">',
+    '          <span class="go-ico" id="rx-goico">✨</span>',
+    '          <div class="go-text">',
+    '            <span class="go-main" id="rx-gotxt">Analyze Prescription</span>',
+    '            <span class="go-sub" id="rx-gosub">Gemini Vision · FDA Data</span>',
+    '          </div>',
+    '        </div>',
+    '      </button>',
+    '      <div class="aifeed" id="rx-feed" aria-live="polite" aria-label="Analysis progress">',
+    '        <div class="aipbar"><div class="aifill" id="rx-fill"></div></div>',
+    '        <div class="steps" id="rx-steps"></div>',
+    '      </div>',
+    '    </div>',
+    '  </div>',
+    '  <div class="panel out-panel">',
+    '    <div id="rx-empty">',
+    '      <div class="phd"><div class="phd-title"><div class="phd-ico" style="background:rgba(0,232,150,.1)">💊</div>Results</div></div>',
+    '      <div class="out-empty"><span class="oe-ico">💊</span><div class="oe-title">Ready to analyze</div>',
+    '        <div class="oe-sub">Upload a prescription photo or paste text.<br/>Gemini reads every medicine, dose, and instruction.</div></div>',
+    '    </div>',
+    '    <div id="rx-result" style="display:none">',
+    '      <div class="rhd">',
+    '        <div class="rhl"><div class="rtitle">RxLens Analysis</div><div class="chip" id="rx-chip">Ready</div></div>',
+    '        <div class="actrow">',
+    '          <button class="abtn" id="rx-copy"  type="button">📋 Copy</button>',
+    '          <button class="abtn" id="rx-speak" type="button">🔊 Listen</button>',
+    '          <button class="abtn" id="rx-wa"    type="button">💬 WhatsApp</button>',
+    '          <button class="abtn" id="rx-print" type="button">🖨️ Print</button>',
+    '        </div>',
+    '      </div>',
+    '      <div class="rbody" id="rx-body" role="region" aria-label="Prescription analysis results"></div>',
+    '    </div>',
+    '  </div>',
+    '</div>'
+  ].join("");
+
+  bindZone("rx-zone", "rx-finp", function(file) {
+    fileRead(file,
+      function(b64, mime, name, dataUrl) {
+        stSet("rx.b64", b64); stSet("rx.mime", mime);
+        setPreview("rx", name, dataUrl, mime.indexOf("image/") === 0);
+        showToast("✅ " + name + " loaded");
+      },
+      function(err) { showToast("❌ " + err); }
+    );
+  });
+
+  document.getElementById("rx-pvrm").onclick = function() { clearPreview("rx", "rx-finp"); showToast("File removed."); };
+
+  document.getElementById("rx-demo").onclick = function() {
+    var ta = document.getElementById("rx-txt");
+    if (ta) ta.value = [
+      "Patient: Rahul Sharma, 42M | Date: 15/03/2024",
+      "",
+      "1. Tab Metformin 500mg - 1-0-1 PC for 30 days",
+      "2. Cap Amlodipine 5mg - OD morning AC for 30 days",
+      "3. Tab Pantoprazole 40mg - AC BD for 14 days",
+      "4. Cap Vitamin D3 60000IU - weekly x 8 weeks",
+      "5. Tab Aspirin 75mg - OD morning PC",
+      "6. Syp Cremaffin 15ml - 0-0-1 HS",
+      "",
+      "Avoid salt and sugar. Drink 3L water daily.",
+      "Review after 1 month."
+    ].join("\n");
+    showToast("🎬 Demo prescription loaded!");
+  };
+
+  document.getElementById("rx-gobtn").onclick  = RxLens.run;
+  document.getElementById("rx-copy").onclick   = RxLens.copyResult;
+  document.getElementById("rx-speak").onclick  = RxLens.speak;
+  document.getElementById("rx-wa").onclick     = RxLens.whatsapp;
+  document.getElementById("rx-print").onclick  = function() { window.print(); };
+}
+
+/* ══════════════════════════════════════════════════════
+   RENDER: LABLENS PAGE
+══════════════════════════════════════════════════════ */
+function renderLabPage() {
+  var el = document.getElementById("page-lab");
+  if (!el) return;
+  el.innerHTML = [
+    '<div class="phdr"><div class="phdr-inner">',
+    '  <span class="pbadge pbadge-lab">LabLens</span>',
+    '  <div><div class="ptitle">Lab Report Intelligence</div>',
+    '  <div class="psub">Gemini reads any lab report — instant clinical analysis</div></div>',
+    '</div></div>',
+    '<input type="file" id="lab-finp" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.pdf" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"/>',
+    '<div class="alay">',
+    '  <div class="panel">',
+    '    <div class="phd"><div class="phd-title"><div class="phd-ico" style="background:rgba(45,156,255,.1)">🧪</div>Upload Lab Report</div></div>',
+    '    <div class="pbody">',
+    '      <div class="zone" id="lab-zone" role="button" tabindex="0" aria-label="Click or drag to upload lab report">',
+    '        <span class="zone-ico">🧬</span>',
+    '        <div class="zone-title">Drop lab report image or PDF</div>',
+    '        <div class="zone-sub">CBC · LFT · KFT · Blood Sugar · Lipids<br/>Max 25MB</div>',
+    '        <div class="zone-fn" id="lab-fn"></div>',
+    '      </div>',
+    '      <div class="pvwrap" id="lab-pvwrap">',
+    '        <img id="lab-pvimg" alt="Lab report preview"/>',
+    '        <div class="pvbadge">✓ Loaded</div>',
+    '        <button class="pvrm" id="lab-pvrm" type="button" aria-label="Remove uploaded file">✕ Remove</button>',
+    '      </div>',
+    '      <button class="ghost" id="lab-demo" type="button">🎬 Load Demo Lab Report</button>',
+    '      <div class="or-sep">or paste values</div>',
+    '      <div class="flbl">Lab Values</div>',
+    '      <textarea id="lab-txt" style="min-height:76px" placeholder="Hemoglobin: 9.2 g/dL (Normal: 13-17)&#10;WBC: 11800 /uL (Normal: 4000-11000)&#10;Platelets: 95000 /uL..." aria-label="Paste lab values" maxlength="20000"></textarea>',
+    '      <button class="gobtn gobtn-lab" id="lab-gobtn" type="button" aria-label="Analyze lab report">',
+    '        <div class="go-inner">',
+    '          <span class="go-ico" id="lab-goico">🔬</span>',
+    '          <div class="go-text">',
+    '            <span class="go-main" id="lab-gotxt">Analyze Lab Report</span>',
+    '            <span class="go-sub" id="lab-gosub">Gemini Vision · Risk Scoring</span>',
+    '          </div>',
+    '        </div>',
+    '      </button>',
+    '      <div class="aifeed" id="lab-feed" aria-live="polite" aria-label="Analysis progress">',
+    '        <div class="aipbar"><div class="aifill" id="lab-fill"></div></div>',
+    '        <div class="steps" id="lab-steps"></div>',
+    '      </div>',
+    '    </div>',
+    '  </div>',
+    '  <div class="panel out-panel">',
+    '    <div id="lab-empty">',
+    '      <div class="phd"><div class="phd-title"><div class="phd-ico" style="background:rgba(45,156,255,.1)">🧬</div>Results</div></div>',
+    '      <div class="out-empty"><span class="oe-ico">🧪</span><div class="oe-title">Ready to analyze</div>',
+    '        <div class="oe-sub">Upload a lab report photo or paste values.<br/>Gemini interprets every test result with risk scores.</div></div>',
+    '    </div>',
+    '    <div id="lab-result" style="display:none">',
+    '      <div class="rhd">',
+    '        <div class="rhl"><div class="rtitle">LabLens Analysis</div><div class="chip" id="lab-chip">Ready</div></div>',
+    '        <div class="actrow">',
+    '          <button class="abtn" id="lab-copy"  type="button">📋 Copy</button>',
+    '          <button class="abtn" id="lab-print" type="button">🖨️ Print</button>',
+    '        </div>',
+    '      </div>',
+    '      <div class="rbody" id="lab-body" role="region" aria-label="Lab analysis results"></div>',
+    '    </div>',
+    '  </div>',
+    '</div>'
+  ].join("");
+
+  bindZone("lab-zone", "lab-finp", function(file) {
+    fileRead(file,
+      function(b64, mime, name, dataUrl) {
+        stSet("lab.b64", b64); stSet("lab.mime", mime);
+        setPreview("lab", name, dataUrl, mime.indexOf("image/") === 0);
+        showToast("✅ " + name + " loaded");
+      },
+      function(err) { showToast("❌ " + err); }
+    );
+  });
+
+  document.getElementById("lab-pvrm").onclick = function() { clearPreview("lab", "lab-finp"); showToast("File removed."); };
+
+  document.getElementById("lab-demo").onclick = function() {
+    var ta = document.getElementById("lab-txt");
+    if (ta) ta.value = [
+      "CBC Report - Ravi Kumar, 45M  Date: 15/03/2024",
+      "",
+      "Hemoglobin: 9.2 g/dL  (Normal: 13.0-17.0)",
+      "WBC: 11800 /uL  (Normal: 4000-11000)",
+      "Platelets: 95000 /uL  (Normal: 150000-400000)",
+      "RBC: 3.8 M/uL  (Normal: 4.5-5.5)",
+      "Hematocrit: 28%  (Normal: 40-52%)",
+      "MCV: 72 fL (Normal: 80-100)",
+      "Neutrophils: 75% (Normal: 40-70%)",
+      "Fasting Blood Sugar: 142 mg/dL  (Normal: 70-100)",
+      "HbA1c: 7.8% (Normal: <5.7%)",
+      "Total Cholesterol: 228 mg/dL  (Normal: <200)",
+      "HDL: 38 mg/dL (Normal: >40)",
+      "LDL: 156 mg/dL (Normal: <100)",
+      "Creatinine: 1.1 mg/dL  (Normal: 0.7-1.2)",
+      "SGPT (ALT): 68 U/L (Normal: 7-40)",
+      "SGOT (AST): 54 U/L (Normal: 10-40)"
+    ].join("\n");
+    showToast("🎬 Demo lab report loaded!");
+  };
+
+  document.getElementById("lab-gobtn").onclick = LabLens.run;
+  document.getElementById("lab-copy").onclick  = LabLens.copyResult;
+  document.getElementById("lab-print").onclick = function() { window.print(); };
+}
+
+/* ══════════════════════════════════════════════════════
+   CURSOR GLOW
+══════════════════════════════════════════════════════ */
+function initCursorGlow() {
+  var g = document.createElement("div");
+  g.setAttribute("aria-hidden", "true");
+  g.style.cssText = "position:fixed;width:220px;height:220px;background:radial-gradient(circle,rgba(0,232,150,.05),transparent 70%);border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:opacity .3s;will-change:transform";
+  document.body.appendChild(g);
+  var rafId = null;
+  var cx = 0, cy = 0;
+  document.addEventListener("mousemove", function(e) {
+    cx = e.clientX; cy = e.clientY;
+    if (!rafId) {
+      rafId = requestAnimationFrame(function() {
+        g.style.left = cx + "px";
+        g.style.top  = cy + "px";
+        rafId = null;
+      });
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   BOOTSTRAP
+══════════════════════════════════════════════════════ */
+document.addEventListener("DOMContentLoaded", function() {
+  renderNav();
+  renderHome();
+  renderRxPage();
+  renderLabPage();
+  initKeyModal();
+  updateKeyDot();
+  if (typeof requestAnimationFrame !== "undefined") initCursorGlow();
+  goTo("home");
+});
+
+}()); // End IIFE
+</script>
+</body>
+</html>
