@@ -9,7 +9,7 @@
            style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
            font-src https://fonts.gstatic.com;
            img-src 'self' data: blob:;
-           connect-src https://generativelanguage.googleapis.com https://api.fda.gov;
+           connect-src http://localhost:3000 https://api.fda.gov;
            frame-src 'none';
            object-src 'none';
            base-uri 'self';
@@ -50,12 +50,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;height:58px;padding:0 24px;
   color:var(--mute);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;
   cursor:pointer;transition:all .14s;letter-spacing:.3px;text-transform:uppercase}
 .nav-btn:hover,.nav-btn.active{background:var(--glass2);color:var(--ink);border-color:var(--bdr)}
-.nav-key-btn{padding:6px 10px;border-radius:6px;border:1px solid var(--bdr);background:var(--glass);
-  color:var(--mute);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;
-  transition:all .14s;display:flex;align-items:center;gap:5px}
-.nav-key-btn:hover{border-color:var(--g2);color:var(--g2)}
-.nav-key-dot{width:6px;height:6px;border-radius:50%;background:var(--g4);flex-shrink:0}
-.nav-key-dot.ok{background:var(--g1)}
 
 /* ─── PAGES ─── */
 .page{display:none;padding-top:58px;min-height:100vh}
@@ -345,38 +339,6 @@ select{width:100%;padding:0;border:none;font-family:'DM Sans',sans-serif;font-si
   box-shadow:0 5px 28px rgba(0,0,0,.6);backdrop-filter:blur(12px);pointer-events:none}
 #toast.show{transform:translateX(-50%) translateY(0)}
 
-/* ─── KEY MODAL ─── */
-.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(4,8,15,.88);
-  backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:var(--surf);border:1px solid var(--bdr2);border-radius:20px;
-  padding:28px;max-width:430px;width:100%;box-shadow:0 28px 80px rgba(0,0,0,.7)}
-.modal-icon{font-size:28px;margin-bottom:12px}
-.modal-title{font-family:'Fraunces',serif;font-size:21px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
-.modal-desc{font-size:12px;color:var(--mute);line-height:1.75;margin-bottom:18px}
-.modal-desc a{color:var(--g2);text-decoration:none;font-weight:700}
-.modal-desc a:hover{text-decoration:underline}
-.key-input-wrap{position:relative;margin-bottom:8px}
-.key-input{width:100%;padding:11px 40px 11px 13px;border:1px solid var(--bdr);border-radius:9px;
-  background:rgba(0,0,0,.3);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px;
-  outline:none;transition:border-color .14s;letter-spacing:.5px}
-.key-input:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(45,156,255,.1)}
-.key-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  background:none;border:none;cursor:pointer;color:var(--mute);font-size:13px;padding:2px 4px;
-  font-family:inherit}
-.key-toggle:hover{color:var(--ink)}
-.key-error{font-size:11px;color:var(--g4);margin-bottom:12px;padding:7px 11px;
-  background:rgba(255,61,107,.07);border:1px solid rgba(255,61,107,.22);border-radius:7px}
-.key-security{font-size:10px;color:var(--mute);margin-bottom:16px;display:flex;align-items:flex-start;gap:6px;
-  padding:8px 11px;background:rgba(0,232,150,.04);border:1px solid rgba(0,232,150,.12);border-radius:7px;line-height:1.55}
-.modal-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.modal-link{font-size:11px;color:var(--g2);text-decoration:none;font-weight:700}
-.modal-link:hover{text-decoration:underline}
-.modal-save-btn{padding:10px 24px;border-radius:100px;border:none;
-  background:linear-gradient(135deg,var(--g1),#00b87a);color:#000;
-  font-family:'Fraunces',serif;font-size:14px;font-weight:900;cursor:pointer;transition:all .18s}
-.modal-save-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,232,150,.4)}
-.modal-save-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-
 /* ─── UTILS ─── */
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.15);
@@ -384,7 +346,7 @@ select{width:100%;padding:0;border:none;font-family:'DM Sans',sans-serif;font-si
 .spin-lab{border-top-color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.15)}
 @keyframes rot{to{transform:rotate(360deg)}}
 @media(max-width:580px){.hero-cards{display:none}}
-@media print{nav,.gobtn,.aifeed,.actrow,.disc,.rawtgl,.rawbox,.modal-overlay{display:none !important}
+@media print{nav,.gobtn,.aifeed,.actrow,.disc,.rawtgl,.rawbox{display:none !important}
   .alay{grid-template-columns:1fr}.out-panel{position:static}.rbody{max-height:none;overflow:visible}}
 </style>
 </head>
@@ -398,31 +360,6 @@ select{width:100%;padding:0;border:none;font-family:'DM Sans',sans-serif;font-si
     <section id="page-lab"  class="page"></section>
   </main>
   <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- API KEY MODAL -->
-  <div id="key-modal" class="modal-overlay" style="display:none"
-       role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
-    <div class="modal-box">
-      <div class="modal-icon">🔑</div>
-      <div class="modal-title" id="key-modal-title">Gemini API Key Required</div>
-      <p class="modal-desc">
-        Enter your Google Gemini API key to use CareLoop.
-        Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a>.
-      </p>
-      <div class="key-input-wrap">
-        <input type="password" id="key-input" class="key-input"
-               placeholder="AIza…" autocomplete="off" spellcheck="false"
-               aria-label="Gemini API key" maxlength="200"/>
-        <button type="button" class="key-toggle" id="key-toggle" aria-label="Toggle key visibility">👁</button>
-      </div>
-      <div id="key-error" class="key-error" style="display:none" role="alert"></div>
-      <div class="key-security">🔒 Your key is stored only in this browser session (sessionStorage). It is never logged, transmitted to any server other than Google, or stored on disk. It clears when you close the tab.</div>
-      <div class="modal-actions">
-        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="modal-link">Get a free key ↗</a>
-        <button type="button" class="modal-save-btn" id="key-save">Save &amp; Continue</button>
-      </div>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -459,133 +396,53 @@ function showToast(msg, dur) {
    GLOBAL ERROR HANDLERS
 ══════════════════════════════════════════════════════ */
 window.onerror = function(msg, src, line, col, err) {
-  var m = (err && typeof err.message === "string") ? err.message : String(msg || "Unknown error");
-  console.error("[CareLoop]", m, src, line);
-  showToast("Error: " + m.slice(0, 80));
+  console.error("Global error:", msg, err, src, line, col);
 };
 window.addEventListener("unhandledrejection", function(ev) {
   var reason = ev && ev.reason;
   var m = reason
     ? (typeof reason.message === "string" ? reason.message : String(reason))
     : "Unknown async error";
-  console.error("[CareLoop] Unhandled rejection:", m);
-  showToast("Failed: " + m.slice(0, 80));
+  safeError(m);
 });
 
 /* ══════════════════════════════════════════════════════
-   API KEY MANAGEMENT — sessionStorage only, never hardcoded
+   APP STATE + SAFETY HELPERS
 ══════════════════════════════════════════════════════ */
-var ApiKey = (function() {
-  var STORE = "cl_ak_v1";
+const AppState = {
+  loading: false,
+  currentFile: null,
+  result: null
+};
 
-  function get() {
-    try { return sessionStorage.getItem(STORE) || ""; } catch(_) { return ""; }
-  }
-  function set(k) {
-    if (typeof k === "string" && k.trim().length > 0) {
-      try { sessionStorage.setItem(STORE, k.trim()); } catch(_) {}
-    }
-  }
-  function clear() {
-    try { sessionStorage.removeItem(STORE); } catch(_) {}
-  }
-  function has() { return get().length > 0; }
-  function buildUrl(model) {
-    var k = get();
-    if (!k) throw new Error("No API key configured. Click the 🔑 key icon in the top bar.");
-    return "https://generativelanguage.googleapis.com/v1beta/models/"
-      + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(k);
-  }
-  return { get: get, set: set, clear: clear, has: has, buildUrl: buildUrl };
-}());
-
-/* ══════════════════════════════════════════════════════
-   KEY MODAL
-══════════════════════════════════════════════════════ */
-var _keyModalCallback = null;
-
-function showKeyModal(onSaved) {
-  _keyModalCallback = onSaved || null;
-  var modal = document.getElementById("key-modal");
-  var input = document.getElementById("key-input");
-  var errEl = document.getElementById("key-error");
-  if (!modal) return;
-  if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-  if (input) { input.value = ""; input.type = "password"; }
-  modal.style.display = "flex";
-  setTimeout(function() { if (input) input.focus(); }, 80);
+function safeError(msg) {
+  console.error(msg);
+  alert("Something went wrong. Try again.");
 }
 
-function hideKeyModal() {
-  var modal = document.getElementById("key-modal");
-  if (modal) modal.style.display = "none";
-  _keyModalCallback = null;
+function debounce(fn, delay) {
+  var t;
+  var wait = delay || 300;
+  return function() {
+    var args = arguments;
+    clearTimeout(t);
+    t = setTimeout(function() { fn.apply(null, args); }, wait);
+  };
 }
 
-function initKeyModal() {
-  var input  = document.getElementById("key-input");
-  var errEl  = document.getElementById("key-error");
-  var saveBtn = document.getElementById("key-save");
-  var toggle = document.getElementById("key-toggle");
-  var modal  = document.getElementById("key-modal");
-
-  if (!input || !saveBtn) return;
-
-  if (toggle) {
-    toggle.onclick = function() {
-      input.type = input.type === "password" ? "text" : "password";
-    };
-  }
-
-  function doSave() {
-    var val = input.value.trim();
-    if (!val) {
-      if (errEl) { errEl.textContent = "Please enter your Gemini API key."; errEl.style.display = "block"; }
-      return;
+async function retry(fn, attempts) {
+  var total = attempts || 3;
+  for (var i = 0; i < total; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i === total - 1) throw e;
     }
-    if (val.length < 20) {
-      if (errEl) { errEl.textContent = "Key appears too short. Please paste the full key."; errEl.style.display = "block"; }
-      return;
-    }
-    if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-    ApiKey.set(val);
-    input.value = "";
-    updateKeyDot();
-    hideKeyModal();
-    if (typeof _keyModalCallback === "function") {
-      var cb = _keyModalCallback;
-      _keyModalCallback = null;
-      cb();
-    }
-  }
-
-  saveBtn.onclick = doSave;
-  input.onkeydown = function(e) { if (e.key === "Enter") doSave(); };
-
-  if (modal) {
-    modal.onclick = function(e) {
-      if (e.target === modal) {
-        if (ApiKey.has()) hideKeyModal();
-      }
-    };
-  }
-}
-
-function updateKeyDot() {
-  var dot = document.getElementById("key-dot");
-  if (!dot) return;
-  if (ApiKey.has()) {
-    dot.classList.add("ok");
-    dot.title = "API key set (click to change)";
-  } else {
-    dot.classList.remove("ok");
-    dot.title = "No API key — click to set";
   }
 }
 
 function requireKey(fn) {
-  if (ApiKey.has()) { fn(); return; }
-  showKeyModal(fn);
+  if (typeof fn === "function") fn();
 }
 
 /* ══════════════════════════════════════════════════════
@@ -728,11 +585,19 @@ var ALLOWED_MIMES = {
   "application/pdf": true
 };
 var ALLOWED_EXTS = /\.(jpe?g|png|webp|gif|bmp|pdf)$/i;
-var MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB
+var MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+function validateFile(file) {
+  if (!file) throw new Error("No file");
+  if (file.size > MAX_FILE_BYTES) throw new Error("File too large");
+  if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
+    throw new Error("Invalid file type");
+  }
+}
 
 function fileRead(file, onDone, onErr) {
-  if (!file) { onErr("No file selected."); return; }
-  if (file.size > MAX_FILE_BYTES) { onErr("File too large. Maximum size is 25 MB."); return; }
+  try { validateFile(file); }
+  catch (e) { onErr(e && e.message ? e.message : "Invalid file"); return; }
   if (file.size === 0) { onErr("File is empty."); return; }
 
   var mimeOk = !!ALLOWED_MIMES[file.type];
@@ -742,10 +607,18 @@ function fileRead(file, onDone, onErr) {
     return;
   }
 
-  var effectiveMime = ALLOWED_MIMES[file.type] ? file.type : "image/jpeg";
+  var effectiveMime = file.type;
+  if (!ALLOWED_MIMES[file.type]) {
+    if (/\.png$/i.test(file.name)) effectiveMime = "image/png";
+    else if (/\.webp$/i.test(file.name)) effectiveMime = "image/webp";
+    else if (/\.gif$/i.test(file.name)) effectiveMime = "image/gif";
+    else if (/\.bmp$/i.test(file.name)) effectiveMime = "image/bmp";
+    else if (/\.pdf$/i.test(file.name)) effectiveMime = "application/pdf";
+  }
 
   var reader = new FileReader();
   reader.onerror = function() { onErr("Could not read file. Please try again."); };
+  reader.onabort = function() { onErr("File read aborted."); };
   reader.onload  = function(ev) {
     try {
       var res = ev && ev.target && ev.target.result;
@@ -779,10 +652,15 @@ function openPicker(inputId, onFile) {
 function bindZone(zoneId, inputId, onFile) {
   var zone = document.getElementById(zoneId);
   if (!zone) return;
+  zone.onclick = null;
   zone.onclick    = function(e) { if (e.target === zone || zone.contains(e.target)) openPicker(inputId, onFile); };
+  zone.onkeydown = null;
   zone.onkeydown  = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPicker(inputId, onFile); } };
+  zone.ondragover = null;
   zone.ondragover = function(e) { e.preventDefault(); e.stopPropagation(); zone.classList.add("hov"); };
+  zone.ondragleave = null;
   zone.ondragleave = function(e) { e.preventDefault(); e.stopPropagation(); zone.classList.remove("hov"); };
+  zone.ondrop = null;
   zone.ondrop     = function(e) {
     e.preventDefault(); e.stopPropagation(); zone.classList.remove("hov");
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
@@ -805,6 +683,7 @@ function setPreview(prefix, name, dataUrl, isImg) {
 
 function clearPreview(prefix, inputId) {
   stSet(prefix + ".b64", ""); stSet(prefix + ".mime", "");
+  AppState.currentFile = null;
   var zone = document.getElementById(prefix + "-zone"); if (zone) zone.classList.remove("has");
   var fn   = document.getElementById(prefix + "-fn");   if (fn) { fn.style.display = "none"; fn.textContent = ""; }
   var wrap = document.getElementById(prefix + "-pvwrap"); if (wrap) wrap.style.display = "none";
@@ -818,88 +697,44 @@ function clearPreview(prefix, inputId) {
 var REQUEST_TIMEOUT_MS = 90000;
 var MAX_INPUT_CHARS    = 20000;
 
-function geminiCall(bodyObj, model) {
-  var url;
-  try { url = ApiKey.buildUrl(model || "gemini-2.0-flash"); }
-  catch(e) { return Promise.reject(e); }
-
-  var bodyStr;
-  try { bodyStr = JSON.stringify(bodyObj); }
-  catch(e) { return Promise.reject(new Error("Failed to serialize request payload.")); }
-
-  var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
-  var signal     = controller ? controller.signal : undefined;
-  var timeoutId  = setTimeout(function() {
-    if (controller) controller.abort();
-  }, REQUEST_TIMEOUT_MS);
-
-  return fetch(url, {
+function callBackend(payload) {
+  return fetch("http://localhost:3000/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: bodyStr,
-    signal: signal
+    body: JSON.stringify(payload)
   }).then(function(resp) {
-    clearTimeout(timeoutId);
     if (!resp.ok) {
-      return resp.text().then(function(txt) {
-        var msg = "API error " + resp.status;
-        try {
-          var j = JSON.parse(txt);
-          if (j && j.error && typeof j.error.message === "string") msg = j.error.message;
-        } catch(_) {}
-        if (resp.status === 400) msg = "Invalid request: " + msg;
-        if (resp.status === 403) msg = "API key invalid or quota exceeded.";
-        if (resp.status === 429) msg = "Rate limit reached. Please wait a moment and try again.";
-        throw new Error(msg);
-      });
+      throw new Error("Backend request failed");
     }
     return resp.json();
-  }).then(function(d) {
-    if (!d || typeof d !== "object") throw new Error("Unexpected empty API response.");
-    if (d.error) throw new Error((d.error.message || "API error.") + "");
-    var cands = d.candidates;
-    if (!Array.isArray(cands) || cands.length === 0) throw new Error("No response from AI. Please try again.");
-    var cand = cands[0];
-    if (cand.finishReason === "SAFETY") throw new Error("Content blocked by safety filter. Please rephrase your input.");
-    if (cand.finishReason === "RECITATION") throw new Error("Response blocked. Please try again.");
-    var content = cand.content;
-    if (!content || !Array.isArray(content.parts)) throw new Error("Unexpected response structure from AI.");
-    var text = "";
-    for (var i = 0; i < content.parts.length; i++) {
-      var pt = content.parts[i];
-      if (pt && typeof pt.text === "string") text += pt.text;
-    }
-    if (!text.trim()) throw new Error("AI returned an empty response. Please try again.");
-    return text;
-  }).catch(function(err) {
-    clearTimeout(timeoutId);
-    if (err && (err.name === "AbortError" || (err.message && err.message.indexOf("abort") !== -1))) {
-      throw new Error("Request timed out after 90 seconds. Please try again.");
-    }
-    throw err;
   });
 }
 
 function geminiVision(b64, mime, prompt, systemText) {
   if (!b64 || !mime) return Promise.reject(new Error("Missing image data."));
-  var body = {
-    contents: [{ role: "user", parts: [
-      { inlineData: { mimeType: mime, data: b64 } },
-      { text: prompt }
-    ]}],
-    generationConfig: { maxOutputTokens: 8192, temperature: 0.05, topP: 0.9 }
-  };
-  if (systemText) body.systemInstruction = { parts: [{ text: systemText }] };
-  return geminiCall(body, "gemini-2.0-flash");
+  var mergedPrompt = systemText ? (systemText + "\n\n" + prompt) : prompt;
+  return retry(function() {
+    return callBackend({
+      imageBase64: b64,
+      mimeType: mime,
+      prompt: mergedPrompt
+    }).then(function(d) {
+      if (!d || typeof d.result !== "string" || !d.result.trim()) throw new Error("Invalid API response");
+      return d.result;
+    });
+  }, 3);
 }
 
 function geminiText(prompt, systemText) {
-  var body = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 8192, temperature: 0.05, topP: 0.9 }
-  };
-  if (systemText) body.systemInstruction = { parts: [{ text: systemText }] };
-  return geminiCall(body, "gemini-2.0-flash");
+  var mergedPrompt = systemText ? (systemText + "\n\n" + prompt) : prompt;
+  return retry(function() {
+    return callBackend({
+      prompt: mergedPrompt
+    }).then(function(d) {
+      if (!d || typeof d.result !== "string" || !d.result.trim()) throw new Error("Invalid API response");
+      return d.result;
+    });
+  }, 3);
 }
 
 /* ══════════════════════════════════════════════════════
@@ -1045,6 +880,7 @@ var RxLens = (function() {
     "Building your medicine plan…"
   ];
   var _lastRaw = "";
+  var _progHandle = null;
 
   function setBtn(loading) {
     var btn = document.getElementById("rx-gobtn");
@@ -1084,10 +920,12 @@ var RxLens = (function() {
       if (txt.length > MAX_INPUT_CHARS) { showToast("⚠️ Text too long. Limit: " + MAX_INPUT_CHARS + " characters."); return; }
 
       stSet("rx.running", true);
+      AppState.loading = true;
       setBtn(true);
       var feed = document.getElementById("rx-feed");
       if (feed) feed.classList.add("on");
-      var handle = progStart("rx-fill", "rx-steps", STEPS);
+      if (_progHandle && typeof _progHandle.stop === "function") _progHandle.stop();
+      _progHandle = progStart("rx-fill", "rx-steps", STEPS);
 
       var rawText = txt;
       var step1   = b64
@@ -1106,18 +944,22 @@ var RxLens = (function() {
           return Promise.all(fdaPs).then(function() { return data; });
         })
         .then(function(data) {
-          progEnd("rx-fill", "rx-steps", true, handle);
+          progEnd("rx-fill", "rx-steps", true, _progHandle);
           stSet("rx.result", { data: data, raw: rawText });
+          AppState.result = data;
           renderResult(data, rawText);
         })
         .then(null, function(err) {
-          progEnd("rx-fill", "rx-steps", false, handle);
+          progEnd("rx-fill", "rx-steps", false, _progHandle);
           var msg = (err && typeof err.message === "string") ? err.message : String(err || "Analysis failed.");
           console.error("[RxLens]", msg);
+          safeError(msg);
           renderError(msg);
         })
         .then(function() {
+          _progHandle = null;
           stSet("rx.running", false);
+          AppState.loading = false;
           setBtn(false);
         });
     });
@@ -1326,6 +1168,7 @@ var LabLens = (function() {
     "Building recommendations…",
     "Preparing your report…"
   ];
+  var _progHandle = null;
 
   function setBtn(loading) {
     var btn = document.getElementById("lab-gobtn");
@@ -1359,10 +1202,12 @@ var LabLens = (function() {
       if (txt.length > MAX_INPUT_CHARS) { showToast("⚠️ Text too long. Limit: " + MAX_INPUT_CHARS + " characters."); return; }
 
       stSet("lab.running", true);
+      AppState.loading = true;
       setBtn(true);
       var feed = document.getElementById("lab-feed");
       if (feed) feed.classList.add("on");
-      var handle = progStart("lab-fill", "lab-steps", STEPS);
+      if (_progHandle && typeof _progHandle.stop === "function") _progHandle.stop();
+      _progHandle = progStart("lab-fill", "lab-steps", STEPS);
 
       var rawText = txt;
       var step1   = b64
@@ -1372,18 +1217,22 @@ var LabLens = (function() {
       step1
         .then(function() { return withRetry(function() { return doInterpret(rawText); }); })
         .then(function(data) {
-          progEnd("lab-fill", "lab-steps", true, handle);
+          progEnd("lab-fill", "lab-steps", true, _progHandle);
           stSet("lab.result", { data: data, raw: rawText });
+          AppState.result = data;
           renderResult(data, rawText);
         })
         .then(null, function(err) {
-          progEnd("lab-fill", "lab-steps", false, handle);
+          progEnd("lab-fill", "lab-steps", false, _progHandle);
           var msg = (err && typeof err.message === "string") ? err.message : String(err || "Analysis failed.");
           console.error("[LabLens]", msg);
+          safeError(msg);
           renderError(msg);
         })
         .then(function() {
+          _progHandle = null;
           stSet("lab.running", false);
+          AppState.loading = false;
           setBtn(false);
         });
     });
@@ -1559,21 +1408,7 @@ function renderNav() {
     })(pages[i]);
   }
 
-  // API key button
-  var keyBtn = document.createElement("button");
-  keyBtn.className = "nav-key-btn";
-  keyBtn.title = "Manage API Key";
-  keyBtn.setAttribute("aria-label", "Manage API Key");
-  var keyDot = document.createElement("span");
-  keyDot.className = "nav-key-dot";
-  keyDot.id = "key-dot";
-  var keyTxt = document.createElement("span");
-  keyTxt.textContent = "API Key";
-  keyBtn.appendChild(keyDot); keyBtn.appendChild(keyTxt);
-  keyBtn.onclick = function() { showKeyModal(null); };
-
   rightDiv.appendChild(linksDiv);
-  rightDiv.appendChild(keyBtn);
   nav.appendChild(rightDiv);
 }
 
@@ -1630,14 +1465,20 @@ function renderHome() {
     '</div>'
   ].join("");
 
-  document.getElementById("h-rx").onclick       = function() { goTo("rx"); };
-  document.getElementById("h-lab").onclick      = function() { goTo("lab"); };
-  document.getElementById("mc-rx-btn").onclick  = function(e) { e.stopPropagation(); goTo("rx"); };
-  document.getElementById("mc-lab-btn").onclick = function(e) { e.stopPropagation(); goTo("lab"); };
-  document.getElementById("mc-rx").onclick      = function() { goTo("rx"); };
-  document.getElementById("mc-lab").onclick     = function() { goTo("lab"); };
-  document.getElementById("mc-rx").onkeydown    = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("rx"); } };
-  document.getElementById("mc-lab").onkeydown   = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("lab"); } };
+  var hRx = document.getElementById("h-rx");
+  var hLab = document.getElementById("h-lab");
+  var mcRxBtn = document.getElementById("mc-rx-btn");
+  var mcLabBtn = document.getElementById("mc-lab-btn");
+  var mcRx = document.getElementById("mc-rx");
+  var mcLab = document.getElementById("mc-lab");
+  if (hRx) hRx.onclick = function() { goTo("rx"); };
+  if (hLab) hLab.onclick = function() { goTo("lab"); };
+  if (mcRxBtn) mcRxBtn.onclick = function(e) { e.stopPropagation(); goTo("rx"); };
+  if (mcLabBtn) mcLabBtn.onclick = function(e) { e.stopPropagation(); goTo("lab"); };
+  if (mcRx) mcRx.onclick = function() { goTo("rx"); };
+  if (mcLab) mcLab.onclick = function() { goTo("lab"); };
+  if (mcRx) mcRx.onkeydown = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("rx"); } };
+  if (mcLab) mcLab.onkeydown = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("lab"); } };
 }
 
 /* ══════════════════════════════════════════════════════
@@ -1724,6 +1565,7 @@ function renderRxPage() {
     fileRead(file,
       function(b64, mime, name, dataUrl) {
         stSet("rx.b64", b64); stSet("rx.mime", mime);
+        AppState.currentFile = { name: name, mime: mime };
         setPreview("rx", name, dataUrl, mime.indexOf("image/") === 0);
         showToast("✅ " + name + " loaded");
       },
@@ -1731,9 +1573,11 @@ function renderRxPage() {
     );
   });
 
-  document.getElementById("rx-pvrm").onclick = function() { clearPreview("rx", "rx-finp"); showToast("File removed."); };
+  var rxPvrm = document.getElementById("rx-pvrm");
+  if (rxPvrm) rxPvrm.onclick = function() { clearPreview("rx", "rx-finp"); showToast("File removed."); };
 
-  document.getElementById("rx-demo").onclick = function() {
+  var rxDemo = document.getElementById("rx-demo");
+  if (rxDemo) rxDemo.onclick = function() {
     var ta = document.getElementById("rx-txt");
     if (ta) ta.value = [
       "Patient: Rahul Sharma, 42M | Date: 15/03/2024",
@@ -1751,11 +1595,16 @@ function renderRxPage() {
     showToast("🎬 Demo prescription loaded!");
   };
 
-  document.getElementById("rx-gobtn").onclick  = RxLens.run;
-  document.getElementById("rx-copy").onclick   = RxLens.copyResult;
-  document.getElementById("rx-speak").onclick  = RxLens.speak;
-  document.getElementById("rx-wa").onclick     = RxLens.whatsapp;
-  document.getElementById("rx-print").onclick  = function() { window.print(); };
+  var rxGobtn = document.getElementById("rx-gobtn");
+  var rxCopy = document.getElementById("rx-copy");
+  var rxSpeak = document.getElementById("rx-speak");
+  var rxWa = document.getElementById("rx-wa");
+  var rxPrint = document.getElementById("rx-print");
+  if (rxGobtn) rxGobtn.onclick = RxLens.run;
+  if (rxCopy) rxCopy.onclick = RxLens.copyResult;
+  if (rxSpeak) rxSpeak.onclick = RxLens.speak;
+  if (rxWa) rxWa.onclick = RxLens.whatsapp;
+  if (rxPrint) rxPrint.onclick = function() { window.print(); };
 }
 
 /* ══════════════════════════════════════════════════════
@@ -1829,6 +1678,7 @@ function renderLabPage() {
     fileRead(file,
       function(b64, mime, name, dataUrl) {
         stSet("lab.b64", b64); stSet("lab.mime", mime);
+        AppState.currentFile = { name: name, mime: mime };
         setPreview("lab", name, dataUrl, mime.indexOf("image/") === 0);
         showToast("✅ " + name + " loaded");
       },
@@ -1836,9 +1686,11 @@ function renderLabPage() {
     );
   });
 
-  document.getElementById("lab-pvrm").onclick = function() { clearPreview("lab", "lab-finp"); showToast("File removed."); };
+  var labPvrm = document.getElementById("lab-pvrm");
+  if (labPvrm) labPvrm.onclick = function() { clearPreview("lab", "lab-finp"); showToast("File removed."); };
 
-  document.getElementById("lab-demo").onclick = function() {
+  var labDemo = document.getElementById("lab-demo");
+  if (labDemo) labDemo.onclick = function() {
     var ta = document.getElementById("lab-txt");
     if (ta) ta.value = [
       "CBC Report - Ravi Kumar, 45M  Date: 15/03/2024",
@@ -1862,9 +1714,12 @@ function renderLabPage() {
     showToast("🎬 Demo lab report loaded!");
   };
 
-  document.getElementById("lab-gobtn").onclick = LabLens.run;
-  document.getElementById("lab-copy").onclick  = LabLens.copyResult;
-  document.getElementById("lab-print").onclick = function() { window.print(); };
+  var labGobtn = document.getElementById("lab-gobtn");
+  var labCopy = document.getElementById("lab-copy");
+  var labPrint = document.getElementById("lab-print");
+  if (labGobtn) labGobtn.onclick = LabLens.run;
+  if (labCopy) labCopy.onclick = LabLens.copyResult;
+  if (labPrint) labPrint.onclick = function() { window.print(); };
 }
 
 /* ══════════════════════════════════════════════════════
@@ -1877,7 +1732,7 @@ function initCursorGlow() {
   document.body.appendChild(g);
   var rafId = null;
   var cx = 0, cy = 0;
-  document.addEventListener("mousemove", function(e) {
+  document.addEventListener("mousemove", debounce(function(e) {
     cx = e.clientX; cy = e.clientY;
     if (!rafId) {
       rafId = requestAnimationFrame(function() {
@@ -1886,19 +1741,17 @@ function initCursorGlow() {
         rafId = null;
       });
     }
-  });
+  }, 16));
 }
 
 /* ══════════════════════════════════════════════════════
    BOOTSTRAP
 ══════════════════════════════════════════════════════ */
 document.addEventListener("DOMContentLoaded", function() {
-  renderNav();
-  renderHome();
-  renderRxPage();
-  renderLabPage();
-  initKeyModal();
-  updateKeyDot();
+  if (typeof renderNav === "function") renderNav();
+  if (typeof renderHome === "function") renderHome();
+  if (typeof renderRxPage === "function") renderRxPage();
+  if (typeof renderLabPage === "function") renderLabPage();
   if (typeof requestAnimationFrame !== "undefined") initCursorGlow();
   goTo("home");
 });
